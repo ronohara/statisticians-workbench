@@ -91,6 +91,11 @@
   .badge.no { background: #fecaca; color: #7f1d1d; }
   .gate { display: inline-block; background: var(--accent-light); color: var(--accent); border: 1px solid var(--border); border-radius: 999px; padding: 0.05rem 0.6rem; font-size: 0.74rem; font-weight: 600; margin-right: 0.3rem; white-space: nowrap; }
   footer { text-align: center; padding: 2rem 1.5rem; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+  .support-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin: 1.2rem 0 1.6rem; }
+  .support-bmc { flex: 1 1 280px; }
+  .support-qr { flex: 0 0 180px; text-align: center; }
+  .support-qr img { width: 180px; height: 180px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; padding: 0.4rem; box-shadow: var(--shadow); }
+  .support-qr p { font-size: 0.8rem; margin: 0.4rem 0 0 0; }
   @media (max-width: 780px) {
     nav { flex-wrap: wrap; min-height: 56px; height: auto; gap: 0.8rem; padding: 0.5rem 1rem; }
     .hero { padding: 2rem 1.2rem 1.5rem; }
@@ -110,13 +115,14 @@
   <a href="#development">Development</a>
   <a href="#commercial-side">Commercial side</a>
   <a href="#platform">Platform</a>
+  <a href="#support">Support</a>
 </nav>
 
 <section class="hero" id="top">
   <h1>About the Statisticians Workbench</h1>
   <p>The open source edition of a commercial data-analysis product &mdash; why both exist, who each is for, and how the two support one another.</p>
   <div class="meta">Date created - 2026-11-18</div>
-  <div class="meta">Last updated - 2026-11-18 04:30</div>
+  <div class="meta">Last updated - 2026-12-22 03:58</div>
 </section>
 
 <div class="container">
@@ -186,6 +192,32 @@
 <p>The commercial product targets Linux, Windows, and macOS. The open source side of things &mdash; this repository &mdash; is scoped to Linux. If you need the product on Windows or macOS, that is what the commercial side is for.</p>
 
 <p>For more details, browse the organisation website: <a href="https://www.sentuny.com/">www.sentuny.com</a></p>
+
+<h2 id="support">Helping support the Open Source development</h2>
+
+<p>The open source edition has no licence fee and no subscription: it is free to read, build, run and adapt. That does not make it free to produce or to maintain, and if you would like to help, this section explains where a contribution goes.</p>
+
+<p>Your support helps cover the infrastructure the project depends on:</p>
+
+<ul>
+  <li><strong>Hosting and infrastructure</strong> &mdash; the servers, storage and bandwidth that serve the source repository, the documentation site and the download pages.</li>
+  <li><strong>Development and test machines</strong> &mdash; the hardware and virtual machines on which the Linux, Windows and macOS builds are tested and verified.</li>
+  <li><strong>Tooling and services</strong> &mdash; the build, translation, certificate and backup services the project relies on, and the time spent keeping them current.</li>
+</ul>
+
+<p>Support is entirely voluntary. The open source code stays available whatever happens here &mdash; the safety net described above is not conditional on funding. But a contribution to the running costs is what keeps the servers up and the tests running, and it buys time for the maintenance and documentation that make the source pleasant to use.</p>
+
+<p>If you find the Workbench useful, the easiest way to contribute is a one-off or recurring coffee through Buy Me a Coffee. The button below opens the page; the QR code beside it does the same from a phone.</p>
+
+<div class="support-grid">
+  <div class="support-bmc">
+    <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="sentuny" data-color="#FFDD00" data-emoji="" data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff" ></script>
+  </div>
+  <div class="support-qr">
+    <img src="graphics/qr-code-brand.png" alt="QR code linking to the Buy Me a Coffee page for the Statisticians Workbench">
+    <p>Scan to support</p>
+  </div>
+</div>
 
 </div>
 
