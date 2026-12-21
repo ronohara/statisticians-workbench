@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>স্ট্যাটিস্টিশিয়ানস ওয়ার্কবেঞ্চ সম্পর্কে — ওপেন সোর্স সংস্করণ</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --accent-light: #eff6ff;
+    --border: #e2e8f0;
+    --radius: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  nav {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    height: 56px;
+    overflow-x: auto;
+  }
+  nav .brand { font-weight: 700; font-size: 1.05rem; color: var(--accent); white-space: nowrap; text-decoration: none; }
+  nav a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; white-space: nowrap; padding: 0.4rem 0; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .hero {
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #6366f1 100%);
+    color: #fff; padding: 4rem 1.5rem 3rem; text-align: center;
+  }
+  .hero h1 { font-size: 2.2rem; margin-bottom: 0.75rem; }
+  .hero p { font-size: 1.1rem; font-weight: 500; color: #fff; max-width: 1070px; margin: 0 auto; }
+  .hero .meta { font-weight: 400; font-size: 0.85rem; opacity: 0.9; margin-top: 1.1rem; }
+  .hero .meta + .meta { margin-top: 0.15rem; }
+  .container { max-width: 1300px; margin: 0 auto; padding: 2rem 1.5rem; }
+  h2 { color: var(--accent); margin: 2.6rem 0 0.75rem; font-size: 1.35rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--accent-light); }
+  h3 { color: var(--text); margin: 1.7rem 0 0.5rem; font-size: 1.06rem; }
+  p { color: var(--text-muted); margin-bottom: 0.85rem; font-size: 0.95rem; }
+  p strong, li strong, td strong { color: var(--text); }
+  ul, ol { color: var(--text-muted); margin: 0.4rem 0 1rem 1.5rem; font-size: 0.95rem; }
+  li { margin-bottom: 0.35rem; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    background: var(--accent-light); color: var(--accent);
+    padding: 0.1rem 0.35rem; border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.86em;
+  }
+  pre {
+    background: #0f172a; color: #e2e8f0; padding: 1rem 1.15rem;
+    border-radius: var(--radius); overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.82rem; line-height: 1.5; margin: 0.8rem 0 1.3rem;
+  }
+  pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.6rem; font-size: 0.9rem; background: var(--card-bg); box-shadow: var(--shadow); border-radius: var(--radius); overflow: hidden; }
+  table th { text-align: left; padding: 0.6rem 0.75rem; background: var(--accent-light); color: var(--accent); font-weight: 600; border-bottom: 2px solid var(--accent); }
+  table td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text-muted); }
+  table tr:last-child td { border-bottom: none; }
+  .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-size: 0.85rem; }
+  .callout { background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1rem 0 1.4rem; font-size: 0.92rem; }
+  .callout p { margin-bottom: 0.45rem; color: var(--text); }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout.warn { background: #fef2f2; border-left-color: #dc2626; }
+  .callout.warn p { color: #7f1d1d; }
+  .callout.ok { background: #f0fdf4; border-left-color: #16a34a; }
+  .callout.ok p { color: #14532d; }
+  .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: .02em; padding: 0.14rem 0.55rem; border-radius: 20px; white-space: nowrap; text-transform: uppercase; }
+  .badge.pass { background: #22c55e; color: #052e16; }
+  .badge.fail { background: #ef4444; color: #7f1d1d; }
+  .badge.untested { background: #e2e8f0; color: #334155; }
+  .badge.yes { background: #bbf7d0; color: #14532d; }
+  .badge.no { background: #fecaca; color: #7f1d1d; }
+  .gate { display: inline-block; background: var(--accent-light); color: var(--accent); border: 1px solid var(--border); border-radius: 999px; padding: 0.05rem 0.6rem; font-size: 0.74rem; font-weight: 600; margin-right: 0.3rem; white-space: nowrap; }
+  footer { text-align: center; padding: 2rem 1.5rem; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+  .support-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin: 1.2rem 0 1.6rem; }
+  .support-bmc { flex: 1 1 280px; }
+  .support-qr { flex: 0 0 180px; text-align: center; }
+  .support-qr img { width: 180px; height: 180px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; padding: 0.4rem; box-shadow: var(--shadow); }
+  .support-qr p { font-size: 0.8rem; margin: 0.4rem 0 0 0; }
+  @media (max-width: 780px) {
+    nav { flex-wrap: wrap; min-height: 56px; height: auto; gap: 0.8rem; padding: 0.5rem 1rem; }
+    .hero { padding: 2rem 1.2rem 1.5rem; }
+    .hero h1 { font-size: 1.7rem; }
+    table { display: block; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top" class="brand">&#128208; স্ট্যাটিস্টিশিয়ানস ওয়ার্কবেঞ্চ</a>
+  <a href="#two-models">দুটি মডেল</a>
+  <a href="#commercial">বাণিজ্যিক</a>
+  <a href="#open-source">ওপেন সোর্স</a>
+  <a href="#safety-net">নিরাপত্তা জাল</a>
+  <a href="#development">উন্নয়ন</a>
+  <a href="#commercial-side">বাণিজ্যিক দিক</a>
+  <a href="#platform">প্ল্যাটফর্ম</a>
+  <a href="#support">সহায়তা</a>
+</nav>
+
+<section class="hero" id="top">
+  <h1>স্ট্যাটিস্টিশিয়ানস ওয়ার্কবেঞ্চ সম্পর্কে</h1>
+  <p>একটি বাণিজ্যিক ডেটা বিশ্লেষণ পণ্যের ওপেন সোর্স সংস্করণ — উভয়টি কেন বিদ্যমান, প্রতিটি কার জন্য, এবং কীভাবে এরা একে অপরকে সমর্থন করে।</p>
+  <div class="meta">তৈরি তারিখ - 2026-11-18</div>
+  <div class="meta">শেষ হালনাগাদ - 2026-12-22 03:58</div>
+</section>
+
+<div class="container">
+
+<p>এই রিপোজিটরিটি স্ট্যাটিস্টিশিয়ানস ওয়ার্কবেঞ্চের <strong>ওপেন সোর্স সংস্করণ</strong>, যা ডেটাসেট নিয়ে কাজ করা, বিশ্লেষণের রেসিপি তৈরি করা, ডেটাবেস পরিচালনা করা এবং — ক্রমবর্ধমানভাবে — সেই কাজে এআই সহায়তা ব্যবহার করার একটি অ্যাপ্লিকেশন।</p>
+
+<p>ওয়ার্কবেঞ্চটি একটি <strong>বাণিজ্যিক পণ্যও</strong>। এর কোড এখানে, এই রিপোজিটরিতে ওপেন সোর্স হিসেবে প্রকাশিত। বাণিজ্যিক পণ্য এবং এই রিপোজিটরি একই প্রকল্পের দুটি অর্ধেক, এবং এগুলো প্রতিযোগিতা নয় বরং সহাবস্থানের জন্য নকশা করা হয়েছে।</p>
+
+<h2 id="two-models">দুটি মডেল, একটি পণ্য</h2>
+
+<p>প্রথম দেখায় একটি আপাত দ্বন্দ্ব রয়েছে: এমন একটি সফটওয়্যার যা বাণিজ্যিকভাবে বিক্রি হয় <em>এবং</em> ওপেন সোর্স হিসেবে প্রকাশিত হয়। যদি সোর্সটি বিনামূল্যে পাওয়া যায়, তাহলে কেউ কেন বাণিজ্যিক সংস্করণের জন্য অর্থ দেবে?</p>
+
+<p>দ্বন্দ্বটি আসল নয়। দুটি পদ্ধতিই <strong>ভিন্ন ভিন্ন ব্যবহারকারীর</strong> জন্য কাজ করে, এবং প্রতিটি অপরটিকে আরও শক্তিশালী করে তোলে।</p>
+
+<h2 id="commercial">বাণিজ্যিক সংস্করণ কার জন্য</h2>
+
+<p>বাণিজ্যিক সংস্করণটি তাদের জন্য যারা নিজেরাই সিস্টেম অ্যাডমিনিস্ট্রেটর, রিলিজ ম্যানেজার বা সাপোর্ট টিম হতে <strong>চান না</strong>। এটি প্যাকেজড, সমর্থিত পণ্য: ইনস্টলার থেকে ইনস্টল করা হয়, পরিচালিত পথ ধরে আপগ্রেড করা হয় এবং কোনো সমস্যা হলে কল করার মতো কেউ থাকে।</p>
+
+<p>শক্তিশালী প্রযুক্তিগত আইটি ও পরিসংখ্যান দক্ষতা নেই এমন ব্যক্তি বা প্রতিষ্ঠানের জন্য বাণিজ্যিক সংস্করণটি এক শ্রেণির উদ্বেগ দূর করে — ইনস্টলেশন, কনফিগারেশন, ডেটাবেস ব্যবস্থাপনা, আপগ্রেড পরীক্ষা এবং ডিপ্লয়মেন্ট সুস্থ রাখা। তারা ব্যবহারযোগ্য একটি পণ্য পায়, এবং যখন এটি খারাপ আচরণ করে তখন সহায়তা পায়।</p>
+
+<h2 id="open-source">ওপেন সোর্স সংস্করণ কার জন্য</h2>
+
+<p>ওপেন সোর্স সংস্করণটি প্রযুক্তিগতভাবে দক্ষদের জন্য: যারা কোড পড়তে, বিল্ড করতে, চালাতে এবং পরিবর্তন করতে স্বাচ্ছন্দ্যবোধ করেন। তাদের জন্য ওপেন সোর্স পণ্যটির কোনো সস্তা কপি নয় — এটিই পণ্যটির মূল বিষয়। তারা করতে পারেন:</p>
+
+<ul>
+  <li>সফটওয়্যারটি ঠিক কী করে তা পড়তে পারেন,</li>
+  <li>নিজের অবকাঠামোতে এটি চালাতে পারেন,</li>
+  <li>নিজের প্রয়োজন অনুযায়ী এটি খাপ খাইয়ে নিতে পারেন, এবং</li>
+  <li>উন্নতি আবার প্রকল্পে অবদান রাখতে পারেন।</li>
+</ul>
+
+<p>তারা কোড ব্যবহার করতে পারেন, এবং এতে প্রভাব ফেলতে পারেন।</p>
+
+<h2 id="safety-net">নিরাপত্তা জাল উভয় দিকেই কাজ করে</h2>
+
+<p>ওপেন সোর্স কোড বাণিজ্যিক দিককেও এমনভাবে রক্ষা করে যা যেকোনো লাইসেন্সিং যুক্তির চেয়ে বেশি গুরুত্বপূর্ণ।</p>
+
+<p>যদি প্রকল্পের বাণিজ্যিক দিক কখনও ব্যবসায়িক সমস্যায় পড়ে — যদি এটি ধীর হয়, দিক পরিবর্তন করে বা বিলুপ্ত হয়ে যায় — ওপেন সোর্স কোড তখনও এখানে থাকবে। সফটওয়্যারটি তখনও প্রয়োজনে যে কেউ তৈরি, চালাতে এবং রক্ষণাবেক্ষণ করতে পারবে। ওপেন সোর্স কোড প্রতিটি বাণিজ্যিক ব্যবহারকারীকে এই নিরাপত্তা জাল দেয়: <strong>বাণিজ্যিক দিকের ব্যবসায়িক সমস্যার ঝুঁকি এই সত্য দ্বারা মোকাবিলা করা হয় যে কোডটি সেই ব্যবসার পেছনে আটকে নেই।</strong></p>
+
+<p>সংক্ষেপে: বাণিজ্যিক পণ্য অ-প্রযুক্তিগত ব্যবহারকারীদের একটি নির্ভরযোগ্য, সমর্থিত প্যাকেজ দেয়, আর ওপেন সোর্স কোড সবাইকে — বাণিজ্যিক ব্যবহারকারীসহ — এই নিশ্চয়তা দেয় যে সফটওয়্যারটি নিজে কেড়ে নেওয়া যাবে না।</p>
+
+<h2 id="development">কোড কীভাবে উন্নয়ন করা হয়</h2>
+
+<p>কোডটি <strong>পাইথন</strong> এবং <strong>রিঅ্যাক্ট</strong>-এ উন্নয়ন করা হয় — একটি পাইথন ব্যাকএন্ড এবং একটি রিঅ্যাক্ট ফ্রন্টএন্ড।</p>
+
+<p>এই রিপোজিটরিটি আমাদের অভ্যন্তরীণ উন্নয়ন রিপোজিটরির একটি <strong>প্রতিলিপি</strong>। দুটিকে আমাদের নিজস্ব অভ্যন্তরীণ প্রক্রিয়ার মাধ্যমে সমন্বিত রাখা হয়: প্রতিলিপিটি উন্নয়ন ট্রির সাথে মেলে তা রক্ষণাবেক্ষণ ও যাচাই করা হয়, তাই আপনি এখানে যা দেখছেন তা বাস্তব, কার্যকর সোর্স — কোনো পুরনো বা সরলীকৃত কপি নয়।</p>
+
+<p>এই রিপোজিটরি যেখানে আমরা আমাদের <strong>ইস্যু ট্র্যাকিং</strong> করি। এখানকার ইস্যু ব্যবস্থাপনা টুলগুলোই আমরা সমস্যা ট্র্যাকিং এবং উন্নতির অনুরোধের জন্য ব্যবহার করি। আপনি যদি কোনো বাগ খুঁজে পান বা উন্নতির কোনো ধারণা থাকে, তবে সেটি এখানেই প্রাসঙ্গিক।</p>
+
+<h2 id="commercial-side">বাণিজ্যিক দিক কী যোগ করে</h2>
+
+<p>প্রকল্পের বাণিজ্যিক দিক হলো সেই সবকিছু যা উন্নয়ন কাজকে এমন একটি পণ্যে রূপান্তর করে যা মানুষ নিরাপদে ইনস্টল ও আপগ্রেড করতে পারে। সুনির্দিষ্টভাবে, বাণিজ্যিক দিক:</p>
+
+<ul>
+  <li>উন্নয়ন ও সহায়তার কাজকে এই রিপোজিটরিতে আপনি যে কোড পরিবর্তনগুলো দেখেন সেগুলোতে রূপান্তর করে,</li>
+  <li>সেই কোডকে সহজে ডিপ্লয়যোগ্য পণ্যে প্যাকেজ করে,</li>
+  <li>সংস্করণ ব্যবস্থাপনা প্রয়োগ করে, এবং</li>
+  <li>লক্ষ্য পরিবেশগুলোতে ডিপ্লয়মেন্ট ও আপগ্রেডের জন্য প্রয়োজনীয় সম্পূর্ণ পরীক্ষা চালায় — <strong>লিনাক্স, উইন্ডোজ এবং ম্যাকওএস</strong>।</li>
+</ul>
+
+<p>সেই প্যাকেজিং, সংস্করণ ব্যবস্থাপনা এবং ক্রস-প্ল্যাটফর্ম পরীক্ষা হলো “সোর্স কোড বিল্ড হয়” এবং “একজন গ্রাহক আত্মবিশ্বাসের সাথে এটি ইনস্টল ও আপগ্রেড করতে পারেন” — এই দুটির মধ্যকার ব্যবধান। ওপেন সোর্স রিপোজিটরি আপনাকে প্রথমটি দেয়; বাণিজ্যিক দিক দ্বিতীয়টি করে।</p>
+
+<h2 id="platform">প্ল্যাটফর্ম সমর্থন</h2>
+
+<p>একটি সচেতন পার্থক্য পরিষ্কার করে বলা প্রয়োজন: <strong>এই ওপেন সোর্স রিপোজিটরিটি শুধুমাত্র লিনাক্সের জন্য।</strong></p>
+
+<p>বাণিজ্যিক পণ্যটি লিনাক্স, উইন্ডোজ এবং ম্যাকওএসকে লক্ষ্য করে। ওপেন সোর্স দিকটি — এই রিপোজিটরি — লিনাক্সে সীমাবদ্ধ। আপনার যদি উইন্ডোজ বা ম্যাকওএসে পণ্যটির প্রয়োজন হয়, তবে সেটির জন্য বাণিজ্যিক দিক রয়েছে।</p>
+
+<p>আরও বিস্তারিত জানতে সংস্থার ওয়েবসাইট দেখুন: <a href="https://www.sentuny.com/">www.sentuny.com</a></p>
+
+<h2 id="support">ওপেন সোর্স উন্নয়নে সহায়তা করা</h2>
+
+<p>ওপেন সোর্স সংস্করণের কোনো লাইসেন্স ফি এবং কোনো সাবস্ক্রিপশন নেই: এটি পড়তে, বিল্ড করতে, চালাতে এবং অভিযোজিত করতে বিনামূল্যে। কিন্তু এর অর্থ এই নয় যে এটি তৈরি বা রক্ষণাবেক্ষণ করতে খরচ হয় না; আর আপনি যদি সাহায্য করতে চান, তাহলে এই অংশটি ব্যাখ্যা করে একটি অবদান কোথায় যায়।</p>
+
+<p>আপনার সহায়তা প্রকল্পটি যে অবকাঠামোর উপর নির্ভর করে তার খরচ বহনে সাহায্য করে:</p>
+
+<ul>
+  <li><strong>হোস্টিং ও অবকাঠামো</strong> — সার্ভার, স্টোরেজ এবং ব্যান্ডউইথ যা সোর্স রিপোজিটরি, ডকুমেন্টেশন সাইট এবং ডাউনলোড পৃষ্ঠাগুলো পরিবেশন করে।</li>
+  <li><strong>উন্নয়ন ও পরীক্ষার মেশিন</strong> — হার্ডওয়্যার এবং ভার্চুয়াল মেশিন যার উপর লিনাক্স, উইন্ডোজ এবং ম্যাকওএস বিল্ডগুলো পরীক্ষা ও যাচাই করা হয়।</li>
+  <li><strong>টুলিং ও পরিষেবা</strong> — বিল্ড, অনুবাদ, সার্টিফিকেট এবং ব্যাকআপ পরিষেবা যার উপর প্রকল্প নির্ভর করে, এবং সেগুলো হালনাগাদ রাখতে ব্যয় করা সময়।</li>
+</ul>
+
+<p>সহায়তা সম্পূর্ণ স্বেচ্ছামূলক। এখানে যা-ই ঘটুক না কেন ওপেন সোর্স কোডটি উন্মুক্ত থাকবে — উপরে বর্ণিত নিরাপত্তা জাল অর্থায়নের উপর শর্তযুক্ত নয়। তবে পরিচালন ব্যয়ে একটি অবদানই সার্ভার চালু রাখে এবং পরীক্ষাগুলো চালায়, আর এটি রক্ষণাবেক্ষণ ও ডকুমেন্টেশনের জন্য সময় কেনে যা সোর্সটিকে ব্যবহারে আনন্দদায়ক করে তোলে।</p>
+
+<p>আপনি যদি ওয়ার্কবেঞ্চটিকে দরকারি মনে করেন, তাহলে অবদান রাখার সবচেয়ে সহজ উপায় হলো Buy Me a Coffee-এর মাধ্যমে এককালীন বা নিয়মিত কফি। নিচের বোতামটি পৃষ্ঠাটি খোলে; পাশের কিউআর কোডটি ফোন থেকে একই কাজ করে।</p>
+
+<div class="support-grid">
+  <div class="support-bmc">
+    <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="sentuny" data-color="#FFDD00" data-emoji="" data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff" ></script>
+  </div>
+  <div class="support-qr">
+    <img src="graphics/qr-code-brand.png" alt="QR code linking to the Buy Me a Coffee page for the Statisticians Workbench">
+    <p>সমর্থন করতে স্ক্যান করুন</p>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  &copy; 2026 রন ও'হারা। সর্বস্বত্ব সংরক্ষিত।
+</footer>
+
+</body>
+</html>

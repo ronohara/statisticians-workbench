@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tentang Statisticians Workbench — Edisi Sumber Terbuka</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --accent-light: #eff6ff;
+    --border: #e2e8f0;
+    --radius: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  nav {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    height: 56px;
+    overflow-x: auto;
+  }
+  nav .brand { font-weight: 700; font-size: 1.05rem; color: var(--accent); white-space: nowrap; text-decoration: none; }
+  nav a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; white-space: nowrap; padding: 0.4rem 0; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .hero {
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #6366f1 100%);
+    color: #fff; padding: 4rem 1.5rem 3rem; text-align: center;
+  }
+  .hero h1 { font-size: 2.2rem; margin-bottom: 0.75rem; }
+  .hero p { font-size: 1.1rem; font-weight: 500; color: #fff; max-width: 1070px; margin: 0 auto; }
+  .hero .meta { font-weight: 400; font-size: 0.85rem; opacity: 0.9; margin-top: 1.1rem; }
+  .hero .meta + .meta { margin-top: 0.15rem; }
+  .container { max-width: 1300px; margin: 0 auto; padding: 2rem 1.5rem; }
+  h2 { color: var(--accent); margin: 2.6rem 0 0.75rem; font-size: 1.35rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--accent-light); }
+  h3 { color: var(--text); margin: 1.7rem 0 0.5rem; font-size: 1.06rem; }
+  p { color: var(--text-muted); margin-bottom: 0.85rem; font-size: 0.95rem; }
+  p strong, li strong, td strong { color: var(--text); }
+  ul, ol { color: var(--text-muted); margin: 0.4rem 0 1rem 1.5rem; font-size: 0.95rem; }
+  li { margin-bottom: 0.35rem; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    background: var(--accent-light); color: var(--accent);
+    padding: 0.1rem 0.35rem; border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.86em;
+  }
+  pre {
+    background: #0f172a; color: #e2e8f0; padding: 1rem 1.15rem;
+    border-radius: var(--radius); overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.82rem; line-height: 1.5; margin: 0.8rem 0 1.3rem;
+  }
+  pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.6rem; font-size: 0.9rem; background: var(--card-bg); box-shadow: var(--shadow); border-radius: var(--radius); overflow: hidden; }
+  table th { text-align: left; padding: 0.6rem 0.75rem; background: var(--accent-light); color: var(--accent); font-weight: 600; border-bottom: 2px solid var(--accent); }
+  table td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text-muted); }
+  table tr:last-child td { border-bottom: none; }
+  .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-size: 0.85rem; }
+  .callout { background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1rem 0 1.4rem; font-size: 0.92rem; }
+  .callout p { margin-bottom: 0.45rem; color: var(--text); }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout.warn { background: #fef2f2; border-left-color: #dc2626; }
+  .callout.warn p { color: #7f1d1d; }
+  .callout.ok { background: #f0fdf4; border-left-color: #16a34a; }
+  .callout.ok p { color: #14532d; }
+  .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: .02em; padding: 0.14rem 0.55rem; border-radius: 20px; white-space: nowrap; text-transform: uppercase; }
+  .badge.pass { background: #22c55e; color: #052e16; }
+  .badge.fail { background: #ef4444; color: #7f1d1d; }
+  .badge.untested { background: #e2e8f0; color: #334155; }
+  .badge.yes { background: #bbf7d0; color: #14532d; }
+  .badge.no { background: #fecaca; color: #7f1d1d; }
+  .gate { display: inline-block; background: var(--accent-light); color: var(--accent); border: 1px solid var(--border); border-radius: 999px; padding: 0.05rem 0.6rem; font-size: 0.74rem; font-weight: 600; margin-right: 0.3rem; white-space: nowrap; }
+  footer { text-align: center; padding: 2rem 1.5rem; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+  .support-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin: 1.2rem 0 1.6rem; }
+  .support-bmc { flex: 1 1 280px; }
+  .support-qr { flex: 0 0 180px; text-align: center; }
+  .support-qr img { width: 180px; height: 180px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; padding: 0.4rem; box-shadow: var(--shadow); }
+  .support-qr p { font-size: 0.8rem; margin: 0.4rem 0 0 0; }
+  @media (max-width: 780px) {
+    nav { flex-wrap: wrap; min-height: 56px; height: auto; gap: 0.8rem; padding: 0.5rem 1rem; }
+    .hero { padding: 2rem 1.2rem 1.5rem; }
+    .hero h1 { font-size: 1.7rem; }
+    table { display: block; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top" class="brand">&#128208; Statisticians Workbench</a>
+  <a href="#two-models">Dua model</a>
+  <a href="#commercial">Komersial</a>
+  <a href="#open-source">Sumber terbuka</a>
+  <a href="#safety-net">Jaring pengaman</a>
+  <a href="#development">Pengembangan</a>
+  <a href="#commercial-side">Sisi komersial</a>
+  <a href="#platform">Platform</a>
+  <a href="#support">Dukungan</a>
+</nav>
+
+<section class="hero" id="top">
+  <h1>Tentang Statisticians Workbench</h1>
+  <p>Edisi sumber terbuka dari produk analisis data komersial — mengapa keduanya ada, untuk siapa masing-masing, dan bagaimana keduanya saling mendukung.</p>
+  <div class="meta">Tanggal dibuat - 2026-11-18</div>
+  <div class="meta">Terakhir diperbarui - 2026-12-22 03:58</div>
+</section>
+
+<div class="container">
+
+<p>Repositori ini adalah <strong>edisi sumber terbuka</strong> dari Statisticians Workbench, aplikasi untuk bekerja dengan dataset, menyusun resep analisis, mengelola basis data, dan — semakin sering — menggunakan bantuan AI di seluruh pekerjaan tersebut.</p>
+
+<p>Workbench juga merupakan <strong>produk komersial</strong>. Kodenya dipublikasikan di sini, di repositori ini, sebagai sumber terbuka. Produk komersial dan repositori ini adalah dua bagian dari satu proyek, dan dirancang untuk saling melengkapi, bukan bersaing.</p>
+
+<h2 id="two-models">Dua model, satu produk</h2>
+
+<p>Sekilas tampak ada konflik: perangkat lunak yang dijual secara komersial <em>dan</em> diterbitkan sebagai sumber terbuka. Jika kode sumbernya tersedia gratis, mengapa ada yang membayar versi komersial?</p>
+
+<p>Konflik itu sebenarnya tidak nyata. Kedua pendekatan melayani <strong>audiens yang berbeda</strong>, dan masing-masing membuat yang lain lebih kuat.</p>
+
+<h2 id="commercial">Untuk siapa versi komersial</h2>
+
+<p>Versi komersial ada untuk orang yang <strong>tidak</strong> ingin menjadi administrator sistem, manajer rilis, atau tim dukungannya sendiri. Ini adalah produk yang dikemas dan didukung: dipasang dari installer, ditingkatkan melalui jalur terkelola, dan didukung oleh seseorang yang dapat dihubungi saat terjadi masalah.</p>
+
+<p>Bagi seseorang atau organisasi tanpa keterampilan TI dan statistik teknis yang kuat, versi komersial menghilangkan seluruh kelompok kekhawatiran — instalasi, konfigurasi, pengelolaan basis data, pengujian peningkatan, dan menjaga deployment tetap sehat. Mereka mendapatkan produk yang dapat digunakan, serta dukungan saat produk bermasalah.</p>
+
+<h2 id="open-source">Untuk siapa versi sumber terbuka</h2>
+
+<p>Versi sumber terbuka ada untuk orang yang cakap secara teknis: mereka yang nyaman membaca, membangun, menjalankan, dan mengubah kode. Bagi mereka, sumber terbuka bukan salinan produk yang lebih murah — melainkan inti dari produk itu. Mereka dapat:</p>
+
+<ul>
+  <li>membaca dengan tepat apa yang dilakukan perangkat lunak,</li>
+  <li>menjalankannya di infrastruktur mereka sendiri,</li>
+  <li>menyesuaikannya dengan kebutuhan mereka sendiri, dan</li>
+  <li>menyumbangkan perbaikan kembali ke proyek.</li>
+</ul>
+
+<p>Mereka dapat menggunakan kodenya, dan mereka dapat memengaruhinya.</p>
+
+<h2 id="safety-net">Jaring pengaman berjalan dua arah</h2>
+
+<p>Kode sumber terbuka juga melindungi sisi komersial dengan cara yang lebih penting daripada argumen lisensi apa pun.</p>
+
+<p>Jika sisi komersial proyek ini suatu saat mengalami masalah bisnis — jika melambat, berubah arah, atau hilang — kode sumber terbuka tetap ada di sini. Perangkat lunak tetap dapat dibangun, dijalankan, dan dipelihara oleh siapa pun yang membutuhkannya. Itulah jaring pengaman yang diberikan kode sumber terbuka kepada setiap pengguna komersial: <strong>risiko masalah bisnis di sisi komersial diimbangi oleh fakta bahwa kode tidak terjebak di belakang bisnis tersebut.</strong></p>
+
+<p>Singkatnya: produk komersial memberi pengguna non-teknis paket yang andal dan didukung, dan kode sumber terbuka memberi semua orang — termasuk pengguna komersial — jaminan bahwa perangkat lunak itu sendiri tidak dapat diambil.</p>
+
+<h2 id="development">Bagaimana kode dikembangkan</h2>
+
+<p>Kode dikembangkan dengan <strong>Python</strong> dan <strong>React</strong> — backend Python dan frontend React.</p>
+
+<p>Repositori ini adalah <strong>replika</strong> dari repositori pengembangan internal kami. Keduanya dijaga agar selaras oleh proses internal kami sendiri: replika dipelihara dan diverifikasi agar cocok dengan pohon pengembangan, sehingga yang Anda lihat di sini adalah sumber kerja yang sesungguhnya — bukan salinan usang atau yang disederhanakan.</p>
+
+<p>Repositori ini juga tempat kami melakukan <strong>pelacakan isu</strong>. Alat manajemen isu di sini adalah yang kami andalkan untuk pelacakan masalah dan permintaan penyempurnaan. Jika Anda menemukan bug, atau punya ide perbaikan, di sinilah tempatnya.</p>
+
+<h2 id="commercial-side">Apa yang ditambahkan sisi komersial</h2>
+
+<p>Sisi komersial proyek ini adalah segala hal yang mengubah pekerjaan pengembangan menjadi produk yang dapat dipasang dan ditingkatkan dengan aman. Secara konkret, sisi komersial:</p>
+
+<ul>
+  <li>mengonversi pekerjaan pengembangan dan dukungan menjadi perubahan kode yang Anda lihat di repositori ini,</li>
+  <li>mengemas kode itu menjadi produk yang mudah diterapkan,</li>
+  <li>menerapkan manajemen versi, dan</li>
+  <li>menjalankan pengujian penuh yang diperlukan untuk penerapan dan peningkatan di seluruh lingkungan target — <strong>Linux, Windows, dan macOS</strong>.</li>
+</ul>
+
+<p>Pengemasan, pembuatan versi, dan pengujian lintas platform itulah kesenjangan antara “kode sumber berhasil dibangun” dan “pelanggan dapat memasang serta meningkatkannya dengan percaya diri”. Repositori sumber terbuka memberi Anda yang pertama; sisi komersial melakukan yang kedua.</p>
+
+<h2 id="platform">Dukungan platform</h2>
+
+<p>Satu perbedaan yang disengaja untuk diperjelas: <strong>repositori sumber terbuka ini hanya untuk Linux.</strong></p>
+
+<p>Produk komersial menargetkan Linux, Windows, dan macOS. Sisi sumber terbuka — repositori ini — dibatasi untuk Linux. Jika Anda membutuhkan produk di Windows atau macOS, itulah gunanya sisi komersial.</p>
+
+<p>Untuk detail lebih lanjut, kunjungi situs web organisasi: <a href="https://www.sentuny.com/">www.sentuny.com</a></p>
+
+<h2 id="support">Membantu mendukung pengembangan Sumber Terbuka</h2>
+
+<p>Edisi sumber terbuka tidak memiliki biaya lisensi dan tanpa langganan: bebas untuk dibaca, dibangun, dijalankan, dan disesuaikan. Itu tidak membuatnya bebas biaya untuk diproduksi atau dipelihara, dan jika Anda ingin membantu, bagian ini menjelaskan ke mana kontribusi disalurkan.</p>
+
+<p>Dukungan Anda membantu menutupi infrastruktur yang diandalkan proyek ini:</p>
+
+<ul>
+  <li><strong>Hosting dan infrastruktur</strong> — server, penyimpanan, dan bandwidth yang melayani repositori sumber, situs dokumentasi, dan halaman unduhan.</li>
+  <li><strong>Mesin pengembangan dan pengujian</strong> — perangkat keras dan mesin virtual tempat build Linux, Windows, dan macOS diuji dan diverifikasi.</li>
+  <li><strong>Perkakas dan layanan</strong> — layanan build, terjemahan, sertifikat, dan cadangan yang diandalkan proyek, serta waktu yang dihabiskan untuk menjaganya tetap mutakhir.</li>
+</ul>
+
+<p>Dukungan sepenuhnya sukarela. Kode sumber terbuka tetap tersedia apa pun yang terjadi di sini — jaring pengaman yang dijelaskan di atas tidak bergantung pada pendanaan. Namun kontribusi untuk biaya operasional adalah yang menjaga server tetap aktif dan pengujian tetap berjalan, serta memberi waktu untuk pemeliharaan dan dokumentasi yang membuat sumber ini nyaman digunakan.</p>
+
+<p>Jika Workbench bermanfaat bagi Anda, cara termudah untuk berkontribusi adalah satu kali atau berulang melalui Buy Me a Coffee. Tombol di bawah membuka halamannya; kode QR di sampingnya melakukan hal yang sama dari ponsel.</p>
+
+<div class="support-grid">
+  <div class="support-bmc">
+    <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="sentuny" data-color="#FFDD00" data-emoji="" data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff" ></script>
+  </div>
+  <div class="support-qr">
+    <img src="graphics/qr-code-brand.png" alt="QR code linking to the Buy Me a Coffee page for the Statisticians Workbench">
+    <p>Pindai untuk mendukung</p>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  &copy; 2026 Ron O'Hara. Seluruh hak cipta dilindungi undang-undang.
+</footer>
+
+</body>
+</html>

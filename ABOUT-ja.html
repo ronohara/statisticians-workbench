@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Statisticians Workbench オープンソース版について</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --accent-light: #eff6ff;
+    --border: #e2e8f0;
+    --radius: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  nav {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    height: 56px;
+    overflow-x: auto;
+  }
+  nav .brand { font-weight: 700; font-size: 1.05rem; color: var(--accent); white-space: nowrap; text-decoration: none; }
+  nav a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; white-space: nowrap; padding: 0.4rem 0; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .hero {
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #6366f1 100%);
+    color: #fff; padding: 4rem 1.5rem 3rem; text-align: center;
+  }
+  .hero h1 { font-size: 2.2rem; margin-bottom: 0.75rem; }
+  .hero p { font-size: 1.1rem; font-weight: 500; color: #fff; max-width: 1070px; margin: 0 auto; }
+  .hero .meta { font-weight: 400; font-size: 0.85rem; opacity: 0.9; margin-top: 1.1rem; }
+  .hero .meta + .meta { margin-top: 0.15rem; }
+  .container { max-width: 1300px; margin: 0 auto; padding: 2rem 1.5rem; }
+  h2 { color: var(--accent); margin: 2.6rem 0 0.75rem; font-size: 1.35rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--accent-light); }
+  h3 { color: var(--text); margin: 1.7rem 0 0.5rem; font-size: 1.06rem; }
+  p { color: var(--text-muted); margin-bottom: 0.85rem; font-size: 0.95rem; }
+  p strong, li strong, td strong { color: var(--text); }
+  ul, ol { color: var(--text-muted); margin: 0.4rem 0 1rem 1.5rem; font-size: 0.95rem; }
+  li { margin-bottom: 0.35rem; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    background: var(--accent-light); color: var(--accent);
+    padding: 0.1rem 0.35rem; border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.86em;
+  }
+  pre {
+    background: #0f172a; color: #e2e8f0; padding: 1rem 1.15rem;
+    border-radius: var(--radius); overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.82rem; line-height: 1.5; margin: 0.8rem 0 1.3rem;
+  }
+  pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.6rem; font-size: 0.9rem; background: var(--card-bg); box-shadow: var(--shadow); border-radius: var(--radius); overflow: hidden; }
+  table th { text-align: left; padding: 0.6rem 0.75rem; background: var(--accent-light); color: var(--accent); font-weight: 600; border-bottom: 2px solid var(--accent); }
+  table td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text-muted); }
+  table tr:last-child td { border-bottom: none; }
+  .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-size: 0.85rem; }
+  .callout { background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1rem 0 1.4rem; font-size: 0.92rem; }
+  .callout p { margin-bottom: 0.45rem; color: var(--text); }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout.warn { background: #fef2f2; border-left-color: #dc2626; }
+  .callout.warn p { color: #7f1d1d; }
+  .callout.ok { background: #f0fdf4; border-left-color: #16a34a; }
+  .callout.ok p { color: #14532d; }
+  .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: .02em; padding: 0.14rem 0.55rem; border-radius: 20px; white-space: nowrap; text-transform: uppercase; }
+  .badge.pass { background: #22c55e; color: #052e16; }
+  .badge.fail { background: #ef4444; color: #7f1d1d; }
+  .badge.untested { background: #e2e8f0; color: #334155; }
+  .badge.yes { background: #bbf7d0; color: #14532d; }
+  .badge.no { background: #fecaca; color: #7f1d1d; }
+  .gate { display: inline-block; background: var(--accent-light); color: var(--accent); border: 1px solid var(--border); border-radius: 999px; padding: 0.05rem 0.6rem; font-size: 0.74rem; font-weight: 600; margin-right: 0.3rem; white-space: nowrap; }
+  footer { text-align: center; padding: 2rem 1.5rem; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+  .support-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin: 1.2rem 0 1.6rem; }
+  .support-bmc { flex: 1 1 280px; }
+  .support-qr { flex: 0 0 180px; text-align: center; }
+  .support-qr img { width: 180px; height: 180px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; padding: 0.4rem; box-shadow: var(--shadow); }
+  .support-qr p { font-size: 0.8rem; margin: 0.4rem 0 0 0; }
+  @media (max-width: 780px) {
+    nav { flex-wrap: wrap; min-height: 56px; height: auto; gap: 0.8rem; padding: 0.5rem 1rem; }
+    .hero { padding: 2rem 1.2rem 1.5rem; }
+    .hero h1 { font-size: 1.7rem; }
+    table { display: block; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top" class="brand">&#128208; Statisticians Workbench</a>
+  <a href="#two-models">2つのモデル</a>
+  <a href="#commercial">商用版</a>
+  <a href="#open-source">オープンソース版</a>
+  <a href="#safety-net">セーフティネット</a>
+  <a href="#development">開発</a>
+  <a href="#commercial-side">商用側</a>
+  <a href="#platform">プラットフォーム</a>
+  <a href="#support">支援</a>
+</nav>
+
+<section class="hero" id="top">
+  <h1>Statisticians Workbench について</h1>
+  <p>商用データ分析製品のオープンソース版 — 両方が存在する理由、それぞれの対象者、そして両者がどのように支え合っているのかについて。</p>
+  <div class="meta">作成日 - 2026-11-18</div>
+  <div class="meta">最終更新日 - 2026-12-22 03:58</div>
+</section>
+
+<div class="container">
+
+<p>このリポジトリは、Statisticians Workbench の<strong>オープンソース版</strong>です。Workbench は、データセットの操作、分析レシピの構築、データベースの管理、そしてますます AI 支援の活用を行うためのアプリケーションです。</p>
+
+<p>また、Workbench は<strong>商用製品</strong>でもあります。そのコードは、このリポジトリでオープンソースとして公開されています。商用製品とこのリポジトリは、1つのプロジェクトの両輪であり、競合するのではなく共存するように設計されています。</p>
+
+<h2 id="two-models">2つのモデル、1つの製品</h2>
+
+<p>一見すると矛盾があるように見えます。ソフトウェアが商用販売され、<em>かつ</em>オープンソースとして公開されているという矛盾です。ソースが無料で入手できるなら、なぜ商用版にお金を払うのでしょうか。</p>
+
+<p>この矛盾は実際のものではありません。2つのアプローチは<strong>異なる対象者</strong>に役立ち、それぞれがもう一方をより強くします。</p>
+
+<h2 id="commercial">商用版の対象者</h2>
+
+<p>商用版は、自分でシステム管理者、リリース管理者、サポート担当者になりたくない人のために存在します。商用版は、インストーラーから導入し、管理された経路でアップグレードし、問題が起きたときに連絡できる担当者が付いた、パッケージ化されサポートされた製品です。</p>
+
+<p>高度な IT および統計のスキルセットを持たない個人や組織にとって、商用版は、インストール、設定、データベース管理、アップグレードテスト、デプロイの健全性維持といった、あらゆる種類の懸念を取り除きます。使える製品と、問題が起きたときのサポートが手に入ります。</p>
+
+<h2 id="open-source">オープンソース版の対象者</h2>
+
+<p>オープンソース版は、技術に長けた人、つまりコードを読む、ビルドする、実行する、変更することに抵抗がない人のために存在します。彼らにとってオープンソースは製品の安価なコピーではなく、製品の本質です。次のことが可能です。</p>
+
+<ul>
+  <li>ソフトウェアが何をするのかを正確に読み取る</li>
+  <li>自分のインフラストラクチャで実行する</li>
+  <li>自分のニーズに合わせて適応させる</li>
+  <li>改善点をプロジェクトに還元する</li>
+</ul>
+
+<p>コードを使うことも、コードに影響を与えることもできます。</p>
+
+<h2 id="safety-net">セーフティネットは双方向に機能する</h2>
+
+<p>オープンソースのコードは、ライセンスに関するどんな主張よりも重要な形で、商用側も守ります。</p>
+
+<p>プロジェクトの商用側が万一経営上の問題に直面した場合 — 減速、方向転換、消滅など — オープンソースのコードは依然としてここにあります。ソフトウェアは、それを必要とする誰もが、これまでどおりビルド、実行、保守できます。これが、オープンソースのコードがすべての商用ユーザーに与えるセーフティネットです。<strong>商用側のビジネス上の問題というリスクは、コードがそのビジネスの背後に閉じ込められていないという事実によって相殺されます。</strong></p>
+
+<p>要するに、商用製品は非技術系ユーザーに信頼できるサポート付きパッケージを提供し、オープンソースのコードは、商用ユーザーを含むすべての人に、ソフトウェア自体が奪われることがないという保証を与えます。</p>
+
+<h2 id="development">コードの開発方法</h2>
+
+<p>コードは<strong>Python</strong>と<strong>React</strong>で開発されています。Python バックエンドと React フロントエンドです。</p>
+
+<p>このリポジトリは、社内開発リポジトリの<strong>レプリカ</strong>です。2つは、当社独自の内部プロセスによって同期が保たれています。レプリカは開発ツリーと一致するように維持・検証されているため、ここで見るものは本物の動作するソースであり、古くなったり簡略化されたコピーではありません。</p>
+
+<p>このリポジトリは、私たちが<strong>課題追跡</strong>を行う場所でもあります。ここにある課題管理ツールは、問題の追跡や機能強化の要望に私たちが依存しているものです。バグを発見した場合や改善のアイデアがある場合は、ここに報告してください。</p>
+
+<h2 id="commercial-side">商用側が付加するもの</h2>
+
+<p>プロジェクトの商用側は、開発作業を、人々が安全にインストールおよびアップグレードできる製品に変えるすべての部分です。具体的には、商用側は次のことを行います。</p>
+
+<ul>
+  <li>開発・サポート作業を、このリポジトリで見られるコード変更に変換する</li>
+  <li>そのコードを簡単にデプロイできる製品にパッケージ化する</li>
+  <li>バージョン管理を適用する</li>
+  <li>対象環境（<strong>Linux、Windows、macOS</strong>）でのデプロイとアップグレードに必要な完全なテストを実行する</li>
+</ul>
+
+<p>そのパッケージ化、バージョン管理、クロスプラットフォームテストが、「ソースコードがビルドできる」ことと「顧客が自信を持ってインストール・アップグレードできる」ことの間のギャップを埋めます。オープンソースリポジトリは前者を提供し、商用側が後者を担います。</p>
+
+<h2 id="platform">プラットフォーム対応</h2>
+
+<p>明確にしておきたい意図的な違いが1つあります。<strong>このオープンソースリポジトリは Linux 専用です。</strong></p>
+
+<p>商用製品は、Linux、Windows、macOS を対象としています。オープンソース側、つまりこのリポジトリは Linux に範囲を限定しています。Windows または macOS で製品が必要な場合は、商用側がそのためのものです。</p>
+
+<p>詳細については、組織のウェブサイトをご覧ください: <a href="https://www.sentuny.com/">www.sentuny.com</a></p>
+
+<h2 id="support">オープンソース開発の支援</h2>
+
+<p>オープンソース版にはライセンス料もサブスクリプションもありません。読む、ビルドする、実行する、適応させることは無料です。しかし、それは制作や保守に費用がかからないことを意味しません。支援したい場合は、このセクションで寄付がどこに使われるかを説明します。</p>
+
+<p>皆さんの支援は、プロジェクトが依存するインフラストラクチャの費用を賄うのに役立ちます。</p>
+
+<ul>
+  <li><strong>ホスティングとインフラストラクチャ</strong> — ソースリポジトリ、ドキュメントサイト、ダウンロードページを提供するサーバー、ストレージ、帯域幅。</li>
+  <li><strong>開発・テストマシン</strong> — Linux、Windows、macOS のビルドをテストおよび検証するためのハードウェアと仮想マシン。</li>
+  <li><strong>ツールとサービス</strong> — プロジェクトが依存するビルド、翻訳、証明書、バックアップの各サービスと、それらを最新に保つために費やされる時間。</li>
+</ul>
+
+<p>支援は完全に任意です。ここで何が起ころうと、オープンソースのコードは利用可能であり続けます。上記のセーフティネットは資金提供を条件としません。しかし、運営費への寄付は、サーバーを稼働させテストを回し続けるものであり、ソースを使いやすくするメンテナンスとドキュメント作成の時間を購うことになります。</p>
+
+<p>Workbench が役に立つと思われたなら、最も手軽な支援方法は、Buy Me a Coffee での単発または継続的なコーヒーです。下のボタンからページが開き、隣の QR コードはスマートフォンから同じページを開きます。</p>
+
+<div class="support-grid">
+  <div class="support-bmc">
+    <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="sentuny" data-color="#FFDD00" data-emoji="" data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff" ></script>
+  </div>
+  <div class="support-qr">
+    <img src="graphics/qr-code-brand.png" alt="Statisticians Workbench の Buy Me a Coffee ページへのリンク QR コード">
+    <p>スキャンして支援</p>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  &copy; 2026 Ron O'Hara. 無断複製・転載を禁じます。
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เกี่ยวกับ Statisticians Workbench — รุ่นโอเพนซอร์ส</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --accent-light: #eff6ff;
+    --border: #e2e8f0;
+    --radius: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  nav {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    height: 56px;
+    overflow-x: auto;
+  }
+  nav .brand { font-weight: 700; font-size: 1.05rem; color: var(--accent); white-space: nowrap; text-decoration: none; }
+  nav a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; white-space: nowrap; padding: 0.4rem 0; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .hero {
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #6366f1 100%);
+    color: #fff; padding: 4rem 1.5rem 3rem; text-align: center;
+  }
+  .hero h1 { font-size: 2.2rem; margin-bottom: 0.75rem; }
+  .hero p { font-size: 1.1rem; font-weight: 500; color: #fff; max-width: 1070px; margin: 0 auto; }
+  .hero .meta { font-weight: 400; font-size: 0.85rem; opacity: 0.9; margin-top: 1.1rem; }
+  .hero .meta + .meta { margin-top: 0.15rem; }
+  .container { max-width: 1300px; margin: 0 auto; padding: 2rem 1.5rem; }
+  h2 { color: var(--accent); margin: 2.6rem 0 0.75rem; font-size: 1.35rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--accent-light); }
+  h3 { color: var(--text); margin: 1.7rem 0 0.5rem; font-size: 1.06rem; }
+  p { color: var(--text-muted); margin-bottom: 0.85rem; font-size: 0.95rem; }
+  p strong, li strong, td strong { color: var(--text); }
+  ul, ol { color: var(--text-muted); margin: 0.4rem 0 1rem 1.5rem; font-size: 0.95rem; }
+  li { margin-bottom: 0.35rem; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    background: var(--accent-light); color: var(--accent);
+    padding: 0.1rem 0.35rem; border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.86em;
+  }
+  pre {
+    background: #0f172a; color: #e2e8f0; padding: 1rem 1.15rem;
+    border-radius: var(--radius); overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.82rem; line-height: 1.5; margin: 0.8rem 0 1.3rem;
+  }
+  pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.6rem; font-size: 0.9rem; background: var(--card-bg); box-shadow: var(--shadow); border-radius: var(--radius); overflow: hidden; }
+  table th { text-align: left; padding: 0.6rem 0.75rem; background: var(--accent-light); color: var(--accent); font-weight: 600; border-bottom: 2px solid var(--accent); }
+  table td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text-muted); }
+  table tr:last-child td { border-bottom: none; }
+  .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-size: 0.85rem; }
+  .callout { background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1rem 0 1.4rem; font-size: 0.92rem; }
+  .callout p { margin-bottom: 0.45rem; color: var(--text); }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout.warn { background: #fef2f2; border-left-color: #dc2626; }
+  .callout.warn p { color: #7f1d1d; }
+  .callout.ok { background: #f0fdf4; border-left-color: #16a34a; }
+  .callout.ok p { color: #14532d; }
+  .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: .02em; padding: 0.14rem 0.55rem; border-radius: 20px; white-space: nowrap; text-transform: uppercase; }
+  .badge.pass { background: #22c55e; color: #052e16; }
+  .badge.fail { background: #ef4444; color: #7f1d1d; }
+  .badge.untested { background: #e2e8f0; color: #334155; }
+  .badge.yes { background: #bbf7d0; color: #14532d; }
+  .badge.no { background: #fecaca; color: #7f1d1d; }
+  .gate { display: inline-block; background: var(--accent-light); color: var(--accent); border: 1px solid var(--border); border-radius: 999px; padding: 0.05rem 0.6rem; font-size: 0.74rem; font-weight: 600; margin-right: 0.3rem; white-space: nowrap; }
+  footer { text-align: center; padding: 2rem 1.5rem; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+  .support-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin: 1.2rem 0 1.6rem; }
+  .support-bmc { flex: 1 1 280px; }
+  .support-qr { flex: 0 0 180px; text-align: center; }
+  .support-qr img { width: 180px; height: 180px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; padding: 0.4rem; box-shadow: var(--shadow); }
+  .support-qr p { font-size: 0.8rem; margin: 0.4rem 0 0 0; }
+  @media (max-width: 780px) {
+    nav { flex-wrap: wrap; min-height: 56px; height: auto; gap: 0.8rem; padding: 0.5rem 1rem; }
+    .hero { padding: 2rem 1.2rem 1.5rem; }
+    .hero h1 { font-size: 1.7rem; }
+    table { display: block; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top" class="brand">&#128208; Statisticians Workbench</a>
+  <a href="#two-models">สองโมเดล</a>
+  <a href="#commercial">เชิงพาณิชย์</a>
+  <a href="#open-source">โอเพนซอร์ส</a>
+  <a href="#safety-net">ตาข่ายนิรภัย</a>
+  <a href="#development">การพัฒนา</a>
+  <a href="#commercial-side">ด้านเชิงพาณิชย์</a>
+  <a href="#platform">แพลตฟอร์ม</a>
+  <a href="#support">สนับสนุน</a>
+</nav>
+
+<section class="hero" id="top">
+  <h1>เกี่ยวกับ Statisticians Workbench</h1>
+  <p>รุ่นโอเพนซอร์สของผลิตภัณฑ์วิเคราะห์ข้อมูลเชิงพาณิชย์ &mdash; เหตุใดจึงมีทั้งสองแบบ แต่ละแบบเหมาะกับใคร และทั้งสองช่วยเหลือกันอย่างไร</p>
+  <div class="meta">วันที่สร้าง - 2026-11-18</div>
+  <div class="meta">อัปเดตล่าสุด - 2026-12-22 03:58</div>
+</section>
+
+<div class="container">
+
+<p>คลังเก็บโค้ดนี้คือ <strong>รุ่นโอเพนซอร์ส</strong> ของ Statisticians Workbench ซึ่งเป็นแอปพลิเคชันสำหรับทำงานกับชุดข้อมูล สร้างสูตรการวิเคราะห์ จัดการฐานข้อมูล และ &mdash;มากขึ้นเรื่อย ๆ&mdash; ใช้ตัวช่วย AI ในงานเหล่านั้น</p>
+
+<p>Workbench ยังเป็น <strong>ผลิตภัณฑ์เชิงพาณิชย์</strong> ด้วย โดยโค้ดของมันถูกเผยแพร่ไว้ที่นี่ในคลังเก็บนี้ในรูปแบบโอเพนซอร์ส ผลิตภัณฑ์เชิงพาณิชย์และคลังเก็บนี้คือสองส่วนของโครงการเดียวกัน และถูกออกแบบให้อยู่ร่วมกันมากกว่าแข่งขันกัน</p>
+
+<h2 id="two-models">สองโมเดล หนึ่งผลิตภัณฑ์</h2>
+
+<p>เมื่อมองผ่าน ๆ อาจดูเหมือนมีความขัดแย้ง: ซอฟต์แวร์ที่ถูกขายในเชิงพาณิชย์ <em>และ</em> ถูกเผยแพร่เป็นโอเพนซอร์ส หากซอร์สโค้ดมีให้ใช้ฟรี แล้วทำไมใครจะต้องจ่ายเงินเพื่อเวอร์ชันเชิงพาณิชย์?</p>
+
+<p>ความขัดแย้งนั้นไม่ใช่เรื่องจริง แนวทางทั้งสองตอบสนอง <strong>กลุ่มผู้ใช้ที่แตกต่างกัน</strong> และแต่ละแนวทางก็ทำให้อีกแนวทางแข็งแกร่งขึ้น</p>
+
+<h2 id="commercial">เวอร์ชันเชิงพาณิชย์เหมาะกับใคร</h2>
+
+<p>เวอร์ชันเชิงพาณิชย์มีไว้สำหรับผู้ที่ <strong>ไม่</strong> ต้องการเป็นผู้ดูแลระบบ ผู้จัดการรีลีส หรือทีมซัพพอร์ตของตัวเอง มันคือผลิตภัณฑ์ที่ถูกแพ็กเกจและมีบริการสนับสนุน: ติดตั้งจากตัวติดตั้ง อัปเกรดผ่านเส้นทางที่ถูกจัดการ และมีคนให้ติดต่อเมื่อเกิดปัญหา</p>
+
+<p>สำหรับบุคคลหรือองค์กรที่ไม่มีทักษะด้านไอทีและสถิติเชิงเทคนิคที่แข็งแกร่ง เวอร์ชันเชิงพาณิชย์ช่วยขจัดความกังวลทั้งกลุ่ม &mdash; การติดตั้ง การปรับแต่ง การจัดการฐานข้อมูล การทดสอบการอัปเกรด และการดูแลให้ระบบที่ใช้งานมีสุขภาพดี พวกเขาได้ผลิตภัณฑ์ที่ใช้ได้จริง และได้รับการสนับสนุนเมื่อมีปัญหา</p>
+
+<h2 id="open-source">เวอร์ชันโอเพนซอร์สเหมาะกับใคร</h2>
+
+<p>เวอร์ชันโอเพนซอร์สมีไว้สำหรับผู้ที่มีความสามารถทางเทคนิค: คนที่อ่าน สร้าง รัน และแก้ไขโค้ดได้อย่างสบายใจ สำหรับพวกเขา โอเพนซอร์สไม่ใช่สำเนาที่ถูกกว่าของผลิตภัณฑ์ &mdash; แต่มันคือสาระสำคัญของผลิตภัณฑ์ พวกเขาสามารถ:</p>
+
+<ul>
+  <li>อ่านได้อย่างชัดเจนว่าซอฟต์แวร์ทำอะไร</li>
+  <li>รันบนโครงสร้างพื้นฐานของตัวเอง</li>
+  <li>ปรับให้เข้ากับความต้องการของตัวเอง และ</li>
+  <li>ส่งการปรับปรุงกลับคืนสู่โครงการ</li>
+</ul>
+
+<p>พวกเขาสามารถใช้โค้ดได้ และสามารถมีอิทธิพลต่อโค้ดได้</p>
+
+<h2 id="safety-net">ตาข่ายนิรภัยทำงานทั้งสองทิศทาง</h2>
+
+<p>โค้ดโอเพนซอร์สยังปกป้องด้านเชิงพาณิชย์ในแบบที่สำคัญกว่าข้อถกเถียงเรื่องใบอนุญาตใด ๆ</p>
+
+<p>หากด้านเชิงพาณิชย์ของโครงการประสบปัญหาทางธุรกิจ &mdash; หากมันช้าลง เปลี่ยนทิศทาง หรือหายไป &mdash; โค้ดโอเพนซอร์สก็ยังคงอยู่ที่นี่ ซอฟต์แวร์ยังคงสามารถถูกสร้าง รัน และดูแลโดยใครก็ตามที่ต้องการมัน นี่คือตาข่ายนิรภัยที่โค้ดโอเพนซอร์สมอบให้ผู้ใช้เชิงพาณิชย์ทุกคน: <strong>ความเสี่ยงจากปัญหาทางธุรกิจของฝั่งเชิงพาณิชย์ถูกถ่วงดุลด้วยข้อเท็จจริงที่ว่าโค้ดไม่ได้ถูกกักขังอยู่เบื้องหลังธุรกิจนั้น</strong></p>
+
+<p>กล่าวโดยสรุป: ผลิตภัณฑ์เชิงพาณิชย์มอบแพ็กเกจที่พึ่งพาได้และมีบริการสนับสนุนแก่ผู้ใช้ที่ไม่เชี่ยวชาญด้านเทคนิค ส่วนโค้ดโอเพนซอร์สมอบหลักประกันแก่ทุกคน &mdash; รวมถึงผู้ใช้เชิงพาณิชย์ด้วย &mdash; ว่าตัวซอฟต์แวร์เองไม่สามารถถูกพรากไปได้</p>
+
+<h2 id="development">โค้ดถูกพัฒนาอย่างไร</h2>
+
+<p>โค้ดถูกพัฒนาด้วย <strong>Python</strong> และ <strong>React</strong> &mdash; แบ็กเอนด์เป็น Python และฟรอนต์เอนด์เป็น React</p>
+
+<p>คลังเก็บนี้เป็น <strong>เรพลิกา</strong> ของคลังเก็บสำหรับการพัฒนาภายในของเรา ทั้งสองถูกทำให้สอดคล้องกันโดยกระบวนการภายในของเราเอง: เรพลิกาถูกดูแลรักษาและตรวจสอบยืนยันให้ตรงกับทรีการพัฒนา ดังนั้นสิ่งที่คุณเห็นที่นี่คือซอร์สจริงที่ทำงานได้ &mdash; ไม่ใช่สำเนาที่ล้าสมัยหรือถูกทำให้เรียบง่าย</p>
+
+<p>คลังเก็บนี้ยังเป็นที่ที่เราทำ <strong>การติดตามปัญหา</strong> เครื่องมือจัดการปัญหาที่นี่คือเครื่องมือที่เราใช้ติดตามปัญหาและคำขอเพิ่มความสามารถ หากคุณพบข้อบกพร่องหรือมีไอเดียในการปรับปรุง นี่คือที่ที่ควรมารายงาน</p>
+
+<h2 id="commercial-side">สิ่งที่ด้านเชิงพาณิชย์เพิ่มเติม</h2>
+
+<p>ด้านเชิงพาณิชย์ของโครงการคือทุกสิ่งที่เปลี่ยนงานพัฒนาให้เป็นผลิตภัณฑ์ที่ผู้คนสามารถติดตั้งและอัปเกรดได้อย่างปลอดภัย อย่างเป็นรูปธรรม ด้านเชิงพาณิชย์:</p>
+
+<ul>
+  <li>เปลี่ยนงานพัฒนาและงานสนับสนุนให้เป็นการเปลี่ยนแปลงโค้ดที่คุณเห็นในคลังเก็บนี้</li>
+  <li>แพ็กเกจโค้ดนั้นให้เป็นผลิตภัณฑ์ที่ปรับใช้ได้ง่าย</li>
+  <li>จัดการเวอร์ชัน และ</li>
+  <li>ดำเนินการทดสอบเต็มรูปแบบที่จำเป็นสำหรับการปรับใช้และอัปเกรดบนสภาพแวดล้อมเป้าหมาย &mdash; <strong>Linux, Windows และ macOS</strong></li>
+</ul>
+
+<p>การแพ็กเกจ การจัดการเวอร์ชัน และการทดสอบข้ามแพลตฟอร์มคือช่องว่างระหว่าง &ldquo;ซอร์สโค้ดสร้าง (build) ได้&rdquo; กับ &ldquo;ลูกค้าสามารถติดตั้งและอัปเกรดได้อย่างมั่นใจ&rdquo; คลังเก็บโอเพนซอร์สให้อย่างแรกแก่คุณ ส่วนด้านเชิงพาณิชย์ทำอย่างที่สอง</p>
+
+<h2 id="platform">การสนับสนุนแพลตฟอร์ม</h2>
+
+<p>ความแตกต่างอย่างหนึ่งที่ตั้งใจให้ชัดเจน: <strong>คลังเก็บโอเพนซอร์สนี้รองรับเฉพาะ Linux เท่านั้น</strong></p>
+
+<p>ผลิตภัณฑ์เชิงพาณิชย์รองรับ Linux, Windows และ macOS ส่วนด้านโอเพนซอร์ส &mdash; คลังเก็บนี้ &mdash; ถูกจำกัดขอบเขตไว้ที่ Linux หากคุณต้องการผลิตภัณฑ์บน Windows หรือ macOS นั่นคือสิ่งที่ด้านเชิงพาณิชย์มีไว้รองรับ</p>
+
+<p>สำหรับรายละเอียดเพิ่มเติม โปรดดูเว็บไซต์ขององค์กร: <a href="https://www.sentuny.com/">www.sentuny.com</a></p>
+
+<h2 id="support">ช่วยสนับสนุนการพัฒนาโอเพนซอร์ส</h2>
+
+<p>รุ่นโอเพนซอร์สไม่มีค่าธรรมเนียมใบอนุญาตและไม่มีค่าสมาชิก: ทุกคนสามารถอ่าน สร้าง รัน และปรับใช้ได้ฟรี แต่นั่นไม่ได้ทำให้การผลิตหรือการบำรุงรักษาไม่มีต้นทุน และหากคุณอยากช่วย ส่วนนี้จะอธิบายว่าเงินสนับสนุนของคุณไปที่ไหน</p>
+
+<p>การสนับสนุนของคุณช่วยครอบคลุมโครงสร้างพื้นฐานที่โครงการพึ่งพา:</p>
+
+<ul>
+  <li><strong>โฮสติ้งและโครงสร้างพื้นฐาน</strong> &mdash; เซิร์ฟเวอร์ พื้นที่จัดเก็บ และแบนด์วิดท์ที่ให้บริการคลังเก็บซอร์ส เว็บไซต์เอกสาร และหน้าให้ดาวน์โหลด</li>
+  <li><strong>เครื่องสำหรับการพัฒนาและทดสอบ</strong> &mdash; ฮาร์ดแวร์และเครื่องเสมือนที่ใช้ทดสอบและตรวจสอบบิลด์สำหรับ Linux, Windows และ macOS</li>
+  <li><strong>เครื่องมือและบริการ</strong> &mdash; บริการบิลด์ การแปล ใบรับรอง และการสำรองข้อมูลที่โครงการพึ่งพา รวมถึงเวลาที่ใช้ดูแลให้บริการเหล่านี้ทันสมัย</li>
+</ul>
+
+<p>การสนับสนุนเป็นไปโดยสมัครใจทั้งหมด โค้ดโอเพนซอร์สจะยังคงใช้งานได้ไม่ว่าจะเกิดอะไรขึ้นที่นี่ &mdash; ตาข่ายนิรภัยที่อธิบายข้างต้นไม่ได้ขึ้นอยู่กับเงินทุน แต่การสมทบค่าใช้จ่ายในการดำเนินงานคือสิ่งที่ทำให้เซิร์ฟเวอร์ยังคงเปิดอยู่และการทดสอบยังคงทำงาน และมันซื้อเวลาสำหรับการบำรุงรักษาและเอกสารที่ทำให้ซอร์สโค้ดใช้งานได้อย่างราบรื่น</p>
+
+<p>หากคุณเห็นว่า Workbench มีประโยชน์ วิธีที่ง่ายที่สุดในการสนับสนุนคือการซื้อกาแฟให้ครั้งเดียวหรือเป็นประจำผ่าน Buy Me a Coffee ปุ่มด้านล่างเปิดหน้านั้น ส่วนคิวอาร์โค้ดข้าง ๆ ก็ทำอย่างเดียวกันจากโทรศัพท์</p>
+
+<div class="support-grid">
+  <div class="support-bmc">
+    <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="sentuny" data-color="#FFDD00" data-emoji="" data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff" ></script>
+  </div>
+  <div class="support-qr">
+    <img src="graphics/qr-code-brand.png" alt="QR code linking to the Buy Me a Coffee page for the Statisticians Workbench">
+    <p>สแกนเพื่อสนับสนุน</p>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  © 2026 Ron O'Hara. สงวนลิขสิทธิ์
+</footer>
+
+</body>
+</html>

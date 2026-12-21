@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Über den Statisticians Workbench — Open Source Edition</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --accent-light: #eff6ff;
+    --border: #e2e8f0;
+    --radius: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  nav {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    height: 56px;
+    overflow-x: auto;
+  }
+  nav .brand { font-weight: 700; font-size: 1.05rem; color: var(--accent); white-space: nowrap; text-decoration: none; }
+  nav a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; white-space: nowrap; padding: 0.4rem 0; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .hero {
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #6366f1 100%);
+    color: #fff; padding: 4rem 1.5rem 3rem; text-align: center;
+  }
+  .hero h1 { font-size: 2.2rem; margin-bottom: 0.75rem; }
+  .hero p { font-size: 1.1rem; font-weight: 500; color: #fff; max-width: 1070px; margin: 0 auto; }
+  .hero .meta { font-weight: 400; font-size: 0.85rem; opacity: 0.9; margin-top: 1.1rem; }
+  .hero .meta + .meta { margin-top: 0.15rem; }
+  .container { max-width: 1300px; margin: 0 auto; padding: 2rem 1.5rem; }
+  h2 { color: var(--accent); margin: 2.6rem 0 0.75rem; font-size: 1.35rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--accent-light); }
+  h3 { color: var(--text); margin: 1.7rem 0 0.5rem; font-size: 1.06rem; }
+  p { color: var(--text-muted); margin-bottom: 0.85rem; font-size: 0.95rem; }
+  p strong, li strong, td strong { color: var(--text); }
+  ul, ol { color: var(--text-muted); margin: 0.4rem 0 1rem 1.5rem; font-size: 0.95rem; }
+  li { margin-bottom: 0.35rem; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    background: var(--accent-light); color: var(--accent);
+    padding: 0.1rem 0.35rem; border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.86em;
+  }
+  pre {
+    background: #0f172a; color: #e2e8f0; padding: 1rem 1.15rem;
+    border-radius: var(--radius); overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.82rem; line-height: 1.5; margin: 0.8rem 0 1.3rem;
+  }
+  pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.6rem; font-size: 0.9rem; background: var(--card-bg); box-shadow: var(--shadow); border-radius: var(--radius); overflow: hidden; }
+  table th { text-align: left; padding: 0.6rem 0.75rem; background: var(--accent-light); color: var(--accent); font-weight: 600; border-bottom: 2px solid var(--accent); }
+  table td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text-muted); }
+  table tr:last-child td { border-bottom: none; }
+  .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-size: 0.85rem; }
+  .callout { background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1rem 0 1.4rem; font-size: 0.92rem; }
+  .callout p { margin-bottom: 0.45rem; color: var(--text); }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout.warn { background: #fef2f2; border-left-color: #dc2626; }
+  .callout.warn p { color: #7f1d1d; }
+  .callout.ok { background: #f0fdf4; border-left-color: #16a34a; }
+  .callout.ok p { color: #14532d; }
+  .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: .02em; padding: 0.14rem 0.55rem; border-radius: 20px; white-space: nowrap; text-transform: uppercase; }
+  .badge.pass { background: #22c55e; color: #052e16; }
+  .badge.fail { background: #ef4444; color: #7f1d1d; }
+  .badge.untested { background: #e2e8f0; color: #334155; }
+  .badge.yes { background: #bbf7d0; color: #14532d; }
+  .badge.no { background: #fecaca; color: #7f1d1d; }
+  .gate { display: inline-block; background: var(--accent-light); color: var(--accent); border: 1px solid var(--border); border-radius: 999px; padding: 0.05rem 0.6rem; font-size: 0.74rem; font-weight: 600; margin-right: 0.3rem; white-space: nowrap; }
+  footer { text-align: center; padding: 2rem 1.5rem; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+  .support-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin: 1.2rem 0 1.6rem; }
+  .support-bmc { flex: 1 1 280px; }
+  .support-qr { flex: 0 0 180px; text-align: center; }
+  .support-qr img { width: 180px; height: 180px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; padding: 0.4rem; box-shadow: var(--shadow); }
+  .support-qr p { font-size: 0.8rem; margin: 0.4rem 0 0 0; }
+  @media (max-width: 780px) {
+    nav { flex-wrap: wrap; min-height: 56px; height: auto; gap: 0.8rem; padding: 0.5rem 1rem; }
+    .hero { padding: 2rem 1.2rem 1.5rem; }
+    .hero h1 { font-size: 1.7rem; }
+    table { display: block; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top" class="brand">&#128208; Statisticians Workbench</a>
+  <a href="#two-models">Zwei Modelle</a>
+  <a href="#commercial">Kommerziell</a>
+  <a href="#open-source">Open Source</a>
+  <a href="#safety-net">Sicherheitsnetz</a>
+  <a href="#development">Entwicklung</a>
+  <a href="#commercial-side">Kommerzielle Seite</a>
+  <a href="#platform">Plattform</a>
+  <a href="#support">Support</a>
+</nav>
+
+<section class="hero" id="top">
+  <h1>Über den Statisticians Workbench</h1>
+  <p>Die Open-Source-Edition eines kommerziellen Datenanalyseprodukts &mdash; warum es beide gibt, für wen sie jeweils gedacht sind und wie beide einander unterstützen.</p>
+  <div class="meta">Erstellt am - 2026-11-18</div>
+  <div class="meta">Zuletzt aktualisiert - 2026-12-22 03:58</div>
+</section>
+
+<div class="container">
+
+<p>Dieses Repository ist die <strong>Open-Source-Edition</strong> des Statisticians Workbench, einer Anwendung für die Arbeit mit Datensätzen, das Erstellen von Analyse-Rezepten, die Verwaltung von Datenbanken und &mdash; zunehmend &mdash; den Einsatz von KI-Unterstützung bei all diesen Aufgaben.</p>
+
+<p>Der Workbench ist auch ein <strong>kommerzielles Produkt</strong>. Sein Code wird hier, in diesem Repository, als Open Source veröffentlicht. Das kommerzielle Produkt und dieses Repository sind zwei Hälften eines Projekts, und sie sind so konzipiert, dass sie koexistieren statt zu konkurrieren.</p>
+
+<h2 id="two-models">Zwei Modelle, ein Produkt</h2>
+
+<p>Auf den ersten Blick gibt es einen scheinbaren Widerspruch: eine Software, die kommerziell verkauft wird <em>und</em> als Open Source veröffentlicht ist. Wenn der Quellcode frei verfügbar ist, warum sollte jemand für die kommerzielle Version bezahlen?</p>
+
+<p>Der Widerspruch ist kein echter. Die beiden Ansätze dienen <strong>unterschiedlichen Zielgruppen</strong>, und jeder macht den anderen stärker.</p>
+
+<h2 id="commercial">Für wen die kommerzielle Version gedacht ist</h2>
+
+<p>Die kommerzielle Version existiert für Menschen, die <strong>nicht</strong> ihr eigener Systemadministrator, Release-Manager oder ihr eigenes Support-Team sein wollen. Sie ist das paketierte, unterstützte Produkt: installiert über ein Installationsprogramm, aktualisiert über einen verwalteten Pfad und mit jemandem, den man anrufen kann, wenn etwas schiefgeht.</p>
+
+<p>Für eine Person oder Organisation ohne ausgeprägte technische IT- und Statistikkenntnisse nimmt die kommerzielle Version eine ganze Klasse von Sorgen &mdash; Installation, Konfiguration, Datenbankverwaltung, Upgrade-Tests und die Gesunderhaltung der Bereitstellung. Sie erhalten ein Produkt, das sie nutzen können, und Unterstützung, wenn es nicht funktioniert.</p>
+
+<h2 id="open-source">Für wen die Open-Source-Version gedacht ist</h2>
+
+<p>Die Open-Source-Version existiert für technisch Versierte: die Menschen, die den Code problemlos lesen, bauen, ausführen und ändern können. Für sie ist Open Source keine billigere Kopie des Produkts &mdash; es ist der Kern des Produkts. Sie können:</p>
+
+<ul>
+  <li>genau nachlesen, was die Software tut,</li>
+  <li>sie auf ihrer eigenen Infrastruktur betreiben,</li>
+  <li>sie an ihre eigenen Bedürfnisse anpassen und</li>
+  <li>Verbesserungen zurück ins Projekt einbringen.</li>
+</ul>
+
+<p>Sie können den Code nutzen und ihn beeinflussen.</p>
+
+<h2 id="safety-net">Das Sicherheitsnetz wirkt in beide Richtungen</h2>
+
+<p>Der Open-Source-Code schützt auch die kommerzielle Seite auf eine Weise, die wichtiger ist als jedes Lizenzargument.</p>
+
+<p>Wenn die kommerzielle Seite des Projekts jemals in geschäftliche Schwierigkeiten geriete &mdash; wenn sie langsamer würde, die Richtung änderte oder verschwände &mdash;, wäre der Open-Source-Code immer noch da. Die Software könnte weiterhin von jedem gebaut, ausgeführt und gewartet werden, der sie braucht. Das ist das Sicherheitsnetz, das der Open-Source-Code jedem kommerziellen Nutzer bietet: <strong>Das Risiko geschäftlicher Probleme auf der kommerziellen Seite wird dadurch ausgeglichen, dass der Code nicht hinter diesem Geschäft gefangen ist.</strong></p>
+
+<p>Kurz gesagt: Das kommerzielle Produkt gibt nicht-technischen Nutzern ein verlässliches, unterstütztes Paket, und der Open-Source-Code gibt allen &mdash; auch den kommerziellen Nutzern &mdash; die Garantie, dass die Software selbst nicht weggenommen werden kann.</p>
+
+<h2 id="development">Wie der Code entwickelt wird</h2>
+
+<p>Der Code wird in <strong>Python</strong> und <strong>React</strong> entwickelt &mdash; ein Python-Backend und ein React-Frontend.</p>
+
+<p>Dieses Repository ist ein <strong>Replikat</strong> unseres internen Entwicklungs-Repositorys. Die beiden werden durch unsere eigenen internen Prozesse synchron gehalten: Das Replikat wird gepflegt und daraufhin überprüft, dass es mit dem Entwicklungsbaum übereinstimmt. Was Sie hier sehen, ist also der echte, funktionierende Quellcode &mdash; keine veraltete oder vereinfachte Kopie davon.</p>
+
+<p>In diesem Repository erfolgt auch unsere <strong>Problemverfolgung</strong>. Die hier vorhandenen Werkzeuge zur Problemverwaltung sind die, auf die wir uns für Problemverfolgung und Verbesserungsanfragen stützen. Wenn Sie einen Fehler gefunden haben oder eine Idee für eine Verbesserung haben, gehört sie hierher.</p>
+
+<h2 id="commercial-side">Was die kommerzielle Seite hinzufügt</h2>
+
+<p>Die kommerzielle Seite des Projekts ist alles, was aus der Entwicklungsarbeit ein Produkt macht, das Menschen sicher installieren und aktualisieren können. Konkret tut die kommerzielle Seite:</p>
+
+<ul>
+  <li>setzt die Entwicklungs- und Support-Arbeit in die Codeänderungen um, die Sie in diesem Repository sehen,</li>
+  <li>paketiert diesen Code in ein leicht bereitstellbares Produkt,</li>
+  <li>wendet Versionsverwaltung an und</li>
+  <li>führt die vollständigen Tests durch, die für Bereitstellung und Upgrade in den Zielumgebungen erforderlich sind &mdash; <strong>Linux, Windows und macOS</strong>.</li>
+</ul>
+
+<p>Diese Paketierung, Versionierung und plattformübergreifende Tests sind die Lücke zwischen &bdquo;der Quellcode lässt sich bauen&ldquo; und &bdquo;ein Kunde kann ihn mit Vertrauen installieren und aktualisieren&ldquo;. Das Open-Source-Repository liefert das Erste; die kommerzielle Seite übernimmt das Zweite.</p>
+
+<h2 id="platform">Plattform-Unterstützung</h2>
+
+<p>Ein bewusster Unterschied, der klar sein sollte: <strong>Dieses Open-Source-Repository ist nur für Linux.</strong></p>
+
+<p>Das kommerzielle Produkt zielt auf Linux, Windows und macOS. Die Open-Source-Seite &mdash; dieses Repository &mdash; ist auf Linux beschränkt. Wenn Sie das Produkt unter Windows oder macOS benötigen, ist dafür die kommerzielle Seite zuständig.</p>
+
+<p>Weitere Einzelheiten finden Sie auf der Website der Organisation: <a href="https://www.sentuny.com/">www.sentuny.com</a></p>
+
+<h2 id="support">Unterstützung der Open-Source-Entwicklung</h2>
+
+<p>Die Open-Source-Edition hat keine Lizenzgebühr und kein Abonnement: Sie ist frei lesbar, baubar, ausführbar und anpassbar. Das macht ihre Erstellung und Wartung jedoch nicht kostenlos. Wenn Sie helfen möchten, erklärt dieser Abschnitt, wohin ein Beitrag fließt.</p>
+
+<p>Ihre Unterstützung hilft, die Infrastruktur zu finanzieren, von der das Projekt abhängt:</p>
+
+<ul>
+  <li><strong>Hosting und Infrastruktur</strong> &mdash; die Server, der Speicher und die Bandbreite, die das Quell-Repository, die Dokumentationsseite und die Download-Seiten bereitstellen.</li>
+  <li><strong>Entwicklungs- und Testmaschinen</strong> &mdash; die Hardware und virtuellen Maschinen, auf denen die Linux-, Windows- und macOS-Builds getestet und verifiziert werden.</li>
+  <li><strong>Werkzeuge und Dienste</strong> &mdash; die Build-, Übersetzungs-, Zertifikats- und Backup-Dienste, auf die das Projekt angewiesen ist, sowie die Zeit, die dafür aufgewendet wird, sie aktuell zu halten.</li>
+</ul>
+
+<p>Unterstützung ist völlig freiwillig. Der Open-Source-Code bleibt unabhängig davon verfügbar, was hier passiert &mdash; das oben beschriebene Sicherheitsnetz hängt nicht von einer Finanzierung ab. Aber ein Beitrag zu den laufenden Kosten hält die Server am Laufen und die Tests in Gang und verschafft Zeit für Wartung und Dokumentation, die den Quellcode angenehm nutzbar machen.</p>
+
+<p>Wenn Sie den Workbench nützlich finden, ist der einfachste Weg, etwas beizutragen, ein einmaliger oder wiederkehrender Kaffee über Buy Me a Coffee. Der Button unten öffnet die Seite; der QR-Code daneben macht dasselbe vom Telefon aus.</p>
+
+<div class="support-grid">
+  <div class="support-bmc">
+    <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="sentuny" data-color="#FFDD00" data-emoji="" data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff" ></script>
+  </div>
+  <div class="support-qr">
+    <img src="graphics/qr-code-brand.png" alt="QR code linking to the Buy Me a Coffee page for the Statisticians Workbench">
+    <p>Scannen, um zu unterstützen</p>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  &copy; 2026 Ron O'Hara. Alle Rechte vorbehalten.
+</footer>
+
+</body>
+</html>

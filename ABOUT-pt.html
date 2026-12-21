@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sobre o Statisticians Workbench — Edição de Código Aberto</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --accent-light: #eff6ff;
+    --border: #e2e8f0;
+    --radius: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  nav {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    height: 56px;
+    overflow-x: auto;
+  }
+  nav .brand { font-weight: 700; font-size: 1.05rem; color: var(--accent); white-space: nowrap; text-decoration: none; }
+  nav a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; white-space: nowrap; padding: 0.4rem 0; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .hero {
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #6366f1 100%);
+    color: #fff; padding: 4rem 1.5rem 3rem; text-align: center;
+  }
+  .hero h1 { font-size: 2.2rem; margin-bottom: 0.75rem; }
+  .hero p { font-size: 1.1rem; font-weight: 500; color: #fff; max-width: 1070px; margin: 0 auto; }
+  .hero .meta { font-weight: 400; font-size: 0.85rem; opacity: 0.9; margin-top: 1.1rem; }
+  .hero .meta + .meta { margin-top: 0.15rem; }
+  .container { max-width: 1300px; margin: 0 auto; padding: 2rem 1.5rem; }
+  h2 { color: var(--accent); margin: 2.6rem 0 0.75rem; font-size: 1.35rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--accent-light); }
+  h3 { color: var(--text); margin: 1.7rem 0 0.5rem; font-size: 1.06rem; }
+  p { color: var(--text-muted); margin-bottom: 0.85rem; font-size: 0.95rem; }
+  p strong, li strong, td strong { color: var(--text); }
+  ul, ol { color: var(--text-muted); margin: 0.4rem 0 1rem 1.5rem; font-size: 0.95rem; }
+  li { margin-bottom: 0.35rem; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    background: var(--accent-light); color: var(--accent);
+    padding: 0.1rem 0.35rem; border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.86em;
+  }
+  pre {
+    background: #0f172a; color: #e2e8f0; padding: 1rem 1.15rem;
+    border-radius: var(--radius); overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.82rem; line-height: 1.5; margin: 0.8rem 0 1.3rem;
+  }
+  pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.6rem; font-size: 0.9rem; background: var(--card-bg); box-shadow: var(--shadow); border-radius: var(--radius); overflow: hidden; }
+  table th { text-align: left; padding: 0.6rem 0.75rem; background: var(--accent-light); color: var(--accent); font-weight: 600; border-bottom: 2px solid var(--accent); }
+  table td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text-muted); }
+  table tr:last-child td { border-bottom: none; }
+  .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-size: 0.85rem; }
+  .callout { background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1rem 0 1.4rem; font-size: 0.92rem; }
+  .callout p { margin-bottom: 0.45rem; color: var(--text); }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout.warn { background: #fef2f2; border-left-color: #dc2626; }
+  .callout.warn p { color: #7f1d1d; }
+  .callout.ok { background: #f0fdf4; border-left-color: #16a34a; }
+  .callout.ok p { color: #14532d; }
+  .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: .02em; padding: 0.14rem 0.55rem; border-radius: 20px; white-space: nowrap; text-transform: uppercase; }
+  .badge.pass { background: #22c55e; color: #052e16; }
+  .badge.fail { background: #ef4444; color: #7f1d1d; }
+  .badge.untested { background: #e2e8f0; color: #334155; }
+  .badge.yes { background: #bbf7d0; color: #14532d; }
+  .badge.no { background: #fecaca; color: #7f1d1d; }
+  .gate { display: inline-block; background: var(--accent-light); color: var(--accent); border: 1px solid var(--border); border-radius: 999px; padding: 0.05rem 0.6rem; font-size: 0.74rem; font-weight: 600; margin-right: 0.3rem; white-space: nowrap; }
+  footer { text-align: center; padding: 2rem 1.5rem; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+  .support-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin: 1.2rem 0 1.6rem; }
+  .support-bmc { flex: 1 1 280px; }
+  .support-qr { flex: 0 0 180px; text-align: center; }
+  .support-qr img { width: 180px; height: 180px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; padding: 0.4rem; box-shadow: var(--shadow); }
+  .support-qr p { font-size: 0.8rem; margin: 0.4rem 0 0 0; }
+  @media (max-width: 780px) {
+    nav { flex-wrap: wrap; min-height: 56px; height: auto; gap: 0.8rem; padding: 0.5rem 1rem; }
+    .hero { padding: 2rem 1.2rem 1.5rem; }
+    .hero h1 { font-size: 1.7rem; }
+    table { display: block; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top" class="brand">&#128208; Statisticians Workbench</a>
+  <a href="#two-models">Dois modelos</a>
+  <a href="#commercial">Comercial</a>
+  <a href="#open-source">Código aberto</a>
+  <a href="#safety-net">Rede de segurança</a>
+  <a href="#development">Desenvolvimento</a>
+  <a href="#commercial-side">Lado comercial</a>
+  <a href="#platform">Plataforma</a>
+  <a href="#support">Suporte</a>
+</nav>
+
+<section class="hero" id="top">
+  <h1>Sobre o Statisticians Workbench</h1>
+  <p>A edição de código aberto de um produto comercial de análise de dados — por que ambas existem, a quem cada uma se destina e como as duas se apoiam.</p>
+  <div class="meta">Data de criação - 2026-11-18</div>
+  <div class="meta">Última atualização - 2026-12-22 03:58</div>
+</section>
+
+<div class="container">
+
+<p>Este repositório é a <strong>edição de código aberto</strong> do Statisticians Workbench, um aplicativo para trabalhar com conjuntos de dados, criar receitas de análise, gerenciar bancos de dados e — cada vez mais — usar assistência de IA em todo esse trabalho.</p>
+
+<p>O Workbench também é um <strong>produto comercial</strong>. Seu código é publicado aqui, neste repositório, como código aberto. O produto comercial e este repositório são duas metades de um único projeto e foram projetados para coexistir em vez de competir.</p>
+
+<h2 id="two-models">Dois modelos, um produto</h2>
+
+<p>À primeira vista, há um conflito aparente: um software que é vendido comercialmente <em>e</em> publicado como código aberto. Se o código-fonte está disponível gratuitamente, por que alguém pagaria pela versão comercial?</p>
+
+<p>O conflito não é real. As duas abordagens atendem a <strong>públicos diferentes</strong>, e cada uma fortalece a outra.</p>
+
+<h2 id="commercial">Para quem é a versão comercial</h2>
+
+<p>A versão comercial existe para pessoas que <strong>não</strong> querem ser seu próprio administrador de sistemas, gerente de releases ou equipe de suporte. É o produto empacotado e suportado: instalado a partir de um instalador, atualizado por um caminho gerenciado e respaldado por alguém para chamar quando algo der errado.</p>
+
+<p>Para uma pessoa ou organização sem um forte conjunto de habilidades técnicas de TI e estatística, a versão comercial elimina toda uma classe de preocupações — instalação, configuração, gerenciamento de banco de dados, testes de atualização e manutenção da implantação saudável. Elas recebem um produto que podem usar e suporte quando ele apresenta problemas.</p>
+
+<h2 id="open-source">Para quem é a versão de código aberto</h2>
+
+<p>A versão de código aberto existe para os tecnicamente proficientes: as pessoas que se sentem confortáveis lendo, compilando, executando e alterando o código. Para elas, o código aberto não é uma cópia mais barata do produto — é o ponto central do produto. Elas podem:</p>
+
+<ul>
+  <li>ler exatamente o que o software faz,</li>
+  <li>executá-lo em sua própria infraestrutura,</li>
+  <li>adaptá-lo às suas próprias necessidades e</li>
+  <li>contribuir com melhorias de volta para o projeto.</li>
+</ul>
+
+<p>Elas podem usar o código e podem influenciá-lo.</p>
+
+<h2 id="safety-net">A rede de segurança funciona nos dois sentidos</h2>
+
+<p>O código aberto também protege o lado comercial de uma forma que importa mais do que qualquer argumento de licenciamento.</p>
+
+<p>Se o lado comercial do projeto algum dia enfrentar problemas comerciais — se desacelerar, mudar de direção ou desaparecer — o código aberto ainda estará aqui. O software ainda poderia ser compilado, executado e mantido por qualquer pessoa que precisasse dele. Essa é a rede de segurança que o código aberto oferece a todos os usuários comerciais: <strong>o risco de problemas comerciais no lado comercial é contrabalançado pelo fato de o código não ficar preso atrás desse negócio.</strong></p>
+
+<p>Em resumo: o produto comercial oferece aos usuários não técnicos um pacote confiável e suportado, e o código aberto dá a todos — incluindo os usuários comerciais — a garantia de que o software em si não pode ser tirado deles.</p>
+
+<h2 id="development">Como o código é desenvolvido</h2>
+
+<p>O código é desenvolvido em <strong>Python</strong> e <strong>React</strong> — um backend em Python e um frontend em React.</p>
+
+<p>Este repositório é uma <strong>réplica</strong> do nosso repositório interno de desenvolvimento. Os dois são mantidos em sincronia por nossos próprios processos internos: a réplica é mantida e verificada para corresponder à árvore de desenvolvimento, então o que você vê aqui é o código-fonte real e funcional — não uma cópia desatualizada ou simplificada dele.</p>
+
+<p>Este repositório também é onde fazemos nosso <strong>rastreamento de problemas</strong>. As ferramentas de gerenciamento de problemas aqui são as que usamos para o acompanhamento de problemas e solicitações de melhorias. Se você encontrou um bug ou tem uma ideia para uma melhoria, este é o lugar para registrá-la.</p>
+
+<h2 id="commercial-side">O que o lado comercial acrescenta</h2>
+
+<p>O lado comercial do projeto é tudo o que transforma o trabalho de desenvolvimento em um produto que as pessoas podem instalar e atualizar com segurança. Concretamente, o lado comercial:</p>
+
+<ul>
+  <li>converte o trabalho de desenvolvimento e suporte nas mudanças de código que você vê neste repositório,</li>
+  <li>empacota esse código em um produto de fácil implantação,</li>
+  <li>aplica o gerenciamento de versões e</li>
+  <li>executa os testes completos necessários para implantação e atualização nos ambientes de destino — <strong>Linux, Windows e macOS</strong>.</li>
+</ul>
+
+<p>Esse empacotamento, versionamento e teste multiplataforma é a diferença entre “o código-fonte compila” e “um cliente pode instalá-lo e atualizá-lo com confiança”. O repositório de código aberto oferece o primeiro; o lado comercial faz o segundo.</p>
+
+<h2 id="platform">Suporte de plataforma</h2>
+
+<p>Uma diferença deliberada que precisa ficar clara: <strong>este repositório de código aberto é somente para Linux.</strong></p>
+
+<p>O produto comercial tem como alvo Linux, Windows e macOS. O lado de código aberto — este repositório — está limitado ao Linux. Se você precisa do produto no Windows ou macOS, é para isso que serve o lado comercial.</p>
+
+<p>Para mais detalhes, visite o site da organização: <a href="https://www.sentuny.com/">www.sentuny.com</a></p>
+
+<h2 id="support">Como apoiar o desenvolvimento de código aberto</h2>
+
+<p>A edição de código aberto não tem taxa de licença nem assinatura: é gratuita para ler, compilar, executar e adaptar. Isso não significa que seja gratuita para produzir ou manter e, se você quiser ajudar, esta seção explica para onde vai uma contribuição.</p>
+
+<p>Seu apoio ajuda a cobrir a infraestrutura da qual o projeto depende:</p>
+
+<ul>
+  <li><strong>Hospedagem e infraestrutura</strong> — os servidores, o armazenamento e a largura de banda que servem o repositório de código-fonte, o site de documentação e as páginas de download.</li>
+  <li><strong>Máquinas de desenvolvimento e teste</strong> — o hardware e as máquinas virtuais nas quais as compilações para Linux, Windows e macOS são testadas e verificadas.</li>
+  <li><strong>Ferramentas e serviços</strong> — os serviços de compilação, tradução, certificados e backup dos quais o projeto depende, e o tempo gasto para mantê-los atualizados.</li>
+</ul>
+
+<p>O apoio é totalmente voluntário. O código aberto permanece disponível independentemente do que acontecer aqui — a rede de segurança descrita acima não está condicionada a financiamento. Mas uma contribuição para os custos de operação é o que mantém os servidores no ar e os testes em execução, e compra tempo para a manutenção e a documentação que tornam o código-fonte agradável de usar.</p>
+
+<p>Se você considera o Workbench útil, a maneira mais fácil de contribuir é com um café único ou recorrente pelo Buy Me a Coffee. O botão abaixo abre a página; o código QR ao lado faz o mesmo a partir de um celular.</p>
+
+<div class="support-grid">
+  <div class="support-bmc">
+    <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="sentuny" data-color="#FFDD00" data-emoji="" data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff" ></script>
+  </div>
+  <div class="support-qr">
+    <img src="graphics/qr-code-brand.png" alt="QR code linking to the Buy Me a Coffee page for the Statisticians Workbench">
+    <p>Escaneie para apoiar</p>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  &copy; 2026 Ron O'Hara. Todos os direitos reservados.
+</footer>
+
+</body>
+</html>

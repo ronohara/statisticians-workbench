@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حول Statisticians Workbench — الإصدار مفتوح المصدر</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --accent-light: #eff6ff;
+    --border: #e2e8f0;
+    --radius: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  nav {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    height: 56px;
+    overflow-x: auto;
+  }
+  nav .brand { font-weight: 700; font-size: 1.05rem; color: var(--accent); white-space: nowrap; text-decoration: none; }
+  nav a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; white-space: nowrap; padding: 0.4rem 0; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .hero {
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #6366f1 100%);
+    color: #fff; padding: 4rem 1.5rem 3rem; text-align: center;
+  }
+  .hero h1 { font-size: 2.2rem; margin-bottom: 0.75rem; }
+  .hero p { font-size: 1.1rem; font-weight: 500; color: #fff; max-width: 1070px; margin: 0 auto; }
+  .hero .meta { font-weight: 400; font-size: 0.85rem; opacity: 0.9; margin-top: 1.1rem; }
+  .hero .meta + .meta { margin-top: 0.15rem; }
+  .container { max-width: 1300px; margin: 0 auto; padding: 2rem 1.5rem; }
+  h2 { color: var(--accent); margin: 2.6rem 0 0.75rem; font-size: 1.35rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--accent-light); }
+  h3 { color: var(--text); margin: 1.7rem 0 0.5rem; font-size: 1.06rem; }
+  p { color: var(--text-muted); margin-bottom: 0.85rem; font-size: 0.95rem; }
+  p strong, li strong, td strong { color: var(--text); }
+  ul, ol { color: var(--text-muted); margin: 0.4rem 0 1rem 1.5rem; font-size: 0.95rem; }
+  li { margin-bottom: 0.35rem; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    background: var(--accent-light); color: var(--accent);
+    padding: 0.1rem 0.35rem; border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.86em;
+  }
+  pre {
+    background: #0f172a; color: #e2e8f0; padding: 1rem 1.15rem;
+    border-radius: var(--radius); overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.82rem; line-height: 1.5; margin: 0.8rem 0 1.3rem;
+  }
+  pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.6rem; font-size: 0.9rem; background: var(--card-bg); box-shadow: var(--shadow); border-radius: var(--radius); overflow: hidden; }
+  table th { text-align: left; padding: 0.6rem 0.75rem; background: var(--accent-light); color: var(--accent); font-weight: 600; border-bottom: 2px solid var(--accent); }
+  table td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text-muted); }
+  table tr:last-child td { border-bottom: none; }
+  .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-size: 0.85rem; }
+  .callout { background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1rem 0 1.4rem; font-size: 0.92rem; }
+  .callout p { margin-bottom: 0.45rem; color: var(--text); }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout.warn { background: #fef2f2; border-left-color: #dc2626; }
+  .callout.warn p { color: #7f1d1d; }
+  .callout.ok { background: #f0fdf4; border-left-color: #16a34a; }
+  .callout.ok p { color: #14532d; }
+  .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: .02em; padding: 0.14rem 0.55rem; border-radius: 20px; white-space: nowrap; text-transform: uppercase; }
+  .badge.pass { background: #22c55e; color: #052e16; }
+  .badge.fail { background: #ef4444; color: #7f1d1d; }
+  .badge.untested { background: #e2e8f0; color: #334155; }
+  .badge.yes { background: #bbf7d0; color: #14532d; }
+  .badge.no { background: #fecaca; color: #7f1d1d; }
+  .gate { display: inline-block; background: var(--accent-light); color: var(--accent); border: 1px solid var(--border); border-radius: 999px; padding: 0.05rem 0.6rem; font-size: 0.74rem; font-weight: 600; margin-right: 0.3rem; white-space: nowrap; }
+  footer { text-align: center; padding: 2rem 1.5rem; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+  .support-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin: 1.2rem 0 1.6rem; }
+  .support-bmc { flex: 1 1 280px; }
+  .support-qr { flex: 0 0 180px; text-align: center; }
+  .support-qr img { width: 180px; height: 180px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; padding: 0.4rem; box-shadow: var(--shadow); }
+  .support-qr p { font-size: 0.8rem; margin: 0.4rem 0 0 0; }
+  @media (max-width: 780px) {
+    nav { flex-wrap: wrap; min-height: 56px; height: auto; gap: 0.8rem; padding: 0.5rem 1rem; }
+    .hero { padding: 2rem 1.2rem 1.5rem; }
+    .hero h1 { font-size: 1.7rem; }
+    table { display: block; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top" class="brand">&#128208; Statisticians Workbench</a>
+  <a href="#two-models">نموذجان</a>
+  <a href="#commercial">التجاري</a>
+  <a href="#open-source">مفتوح المصدر</a>
+  <a href="#safety-net">شبكة الأمان</a>
+  <a href="#development">التطوير</a>
+  <a href="#commercial-side">الجانب التجاري</a>
+  <a href="#platform">المنصات</a>
+  <a href="#support">الدعم</a>
+</nav>
+
+<section class="hero" id="top">
+  <h1>حول Statisticians Workbench</h1>
+  <p>الإصدار مفتوح المصدر من منتج تجاري لتحليل البيانات — لماذا يوجد كلاهما، ولمن كل منهما، وكيف يدعم كل منهما الآخر.</p>
+  <div class="meta">تاريخ الإنشاء - 2026-11-18</div>
+  <div class="meta">آخر تحديث - 2026-12-22 03:58</div>
+</section>
+
+<div class="container">
+
+<p>هذا المستودع هو <strong>الإصدار مفتوح المصدر</strong> من Statisticians Workbench، وهو تطبيق للعمل مع مجموعات البيانات، وبناء وصفات التحليل، وإدارة قواعد البيانات، و — بشكل متزايد — استخدام مساعدة الذكاء الاصطناعي في هذا العمل.</p>
+
+<p>برنامج Workbench هو أيضًا <strong>منتج تجاري</strong>. نُشرت شيفرته هنا، في هذا المستودع، كمصدر مفتوح. المنتج التجاري وهذا المستودع نصفان لمشروع واحد، وقد صُمما ليتعايشا بدلاً من أن يتنافسا.</p>
+
+<h2 id="two-models">نموذجان ومنتج واحد</h2>
+
+<p>للوهلة الأولى يبدو أن هناك تعارضًا: برنامج يُباع تجاريًا <em>ويُنشر</em> كمصدر مفتوح. إذا كان الكود المصدري متاحًا مجانًا، فلماذا قد يدفع أي شخص مقابل النسخة التجارية؟</p>
+
+<p>التعارض ليس حقيقيًا. تخدم الطريقتان <strong>جمهورين مختلفين</strong>، وكل منهما يجعل الآخر أقوى.</p>
+
+<h2 id="commercial">لمن النسخة التجارية؟</h2>
+
+<p>النسخة التجارية موجودة للأشخاص الذين <strong>لا</strong> يريدون أن يكونوا مديري أنظمة أو مديري إصدارات أو فريق دعم لأنفسهم. إنها المنتج المُعبأ والمدعوم: يُثبَّت من مُثبِّت، ويُرقَّى عبر مسار مُدار، ويسنده شخص يمكن الاتصال به عندما تسوء الأمور.</p>
+
+<p>بالنسبة لشخص أو مؤسسة لا تمتلك مهارات تقنية وإحصائية قوية في تكنولوجيا المعلومات، تزيل النسخة التجارية فئة كاملة من الاهتمامات — التثبيت، والإعداد، وإدارة قواعد البيانات، واختبار الترقيات، والحفاظ على سلامة النشر. يحصلون على منتج يمكنهم استخدامه، وعلى دعم عندما يسيء التصرف.</p>
+
+<h2 id="open-source">لمن النسخة مفتوحة المصدر؟</h2>
+
+<p>النسخة مفتوحة المصدر موجودة للمتمرسين تقنيًا: الأشخاص الذين يرتاحون لقراءة الكود وبنائه وتشغيله وتعديله. بالنسبة لهم، المصدر المفتوح ليس نسخة أرخص من المنتج — بل هو جوهر المنتج. يمكنهم:</p>
+
+<ul>
+  <li>قراءة ما يفعله البرنامج بالضبط،</li>
+  <li>تشغيله على بنيتهم التحتية الخاصة،</li>
+  <li>تكييفه مع احتياجاتهم الخاصة، و</li>
+  <li>المساهمة بالتحسينات مرة أخرى في المشروع.</li>
+</ul>
+
+<p>يمكنهم استخدام الكود، ويمكنهم التأثير فيه.</p>
+
+<h2 id="safety-net">شبكة الأمان تعمل في الاتجاهين</h2>
+
+<p>يحمي الكود مفتوح المصدر الجانب التجاري أيضًا بطريقة أهم من أي جدال حول الترخيص.</p>
+
+<p>إذا واجه الجانب التجاري من المشروع أي مشكلة تجارية — إذا تباطأ أو غيّر اتجاهه أو اختفى — فسيظل الكود مفتوح المصدر هنا. سيظل بالإمكان بناء البرنامج وتشغيله وصيانته من قبل أي شخص يحتاج إليه. هذه هي شبكة الأمان التي يمنحها الكود مفتوح المصدر لكل مستخدم تجاري: <strong>مخاطر المشكلات التجارية على الجانب التجاري يقابلها أن الكود ليس حبيسًا خلف ذلك النشاط التجاري.</strong></p>
+
+<p>باختصار: يمنح المنتج التجاري المستخدمين غير التقنيين حزمة موثوقة ومدعومة، ويمنح الكود مفتوح المصدر الجميع — بمن فيهم المستخدمون التجاريون — ضمانة أن البرنامج نفسه لا يمكن سحبه.</p>
+
+<h2 id="development">كيف يتم تطوير الكود</h2>
+
+<p>يُطوَّر الكود باستخدام <strong>Python</strong> و<strong>React</strong> — خلفية Python وواجهة React.</p>
+
+<p>هذا المستودع هو <strong>نسخة مطابقة</strong> من مستودع التطوير الداخلي لدينا. يُحافظ على تطابق الاثنين من خلال عملياتنا الداخلية: حيث تتم صيانة النسخة المطابقة والتحقق من مطابقتها لشجرة التطوير، لذا فإن ما تراه هنا هو المصدر الحقيقي العامل — وليس نسخة قديمة أو مبسطة منه.</p>
+
+<p>هذا المستودع هو أيضًا المكان الذي نقوم فيه <strong>بتتبع المشكلات</strong>. أدوات إدارة المشكلات هنا هي التي نعتمد عليها لتتبع المشكلات وطلبات التحسين. إذا وجدت خطأً، أو كانت لديك فكرة لتحسين، فهنا مكانها.</p>
+
+<h2 id="commercial-side">ما الذي يضيفه الجانب التجاري</h2>
+
+<p>الجانب التجاري من المشروع هو كل ما يحوّل عمل التطوير إلى منتج يمكن للناس تثبيته وترقيته بأمان. وعلى وجه التحديد، الجانب التجاري:</p>
+
+<ul>
+  <li>يحوّل أعمال التطوير والدعم إلى تغييرات الكود التي تراها في هذا المستودع،</li>
+  <li>يُحزم ذلك الكود في منتج سهل النشر،</li>
+  <li>يطبّق إدارة الإصدارات، و</li>
+  <li>يجري الاختبارات الكاملة اللازمة للنشر والترقية عبر البيئات المستهدفة — <strong>لينكس وويندوز وmacOS</strong>.</li>
+</ul>
+
+<p>إن التعبئة وإدارة الإصدارات والاختبار عبر المنصات هو الفارق بين «أن الكود المصدري يُبنى» و«أن العميل يمكنه تثبيته وترقيته بثقة». يمنحك المستودع مفتوح المصدر الأولى؛ بينما يقوم الجانب التجاري بالثانية.</p>
+
+<h2 id="platform">دعم المنصات</h2>
+
+<p>هناك فرق مقصود يجب توضيحه: <strong>هذا المستودع مفتوح المصدر مخصص لنظام لينكس فقط.</strong></p>
+
+<p>يستهدف المنتج التجاري لينكس وويندوز وmacOS. أما الجانب مفتوح المصدر — هذا المستودع — فيقتصر على لينكس. إذا كنت تحتاج المنتج على ويندوز أو macOS، فهذا هو دور الجانب التجاري.</p>
+
+<p>لمزيد من التفاصيل، تصفح موقع المنظمة: <a href="https://www.sentuny.com/">www.sentuny.com</a></p>
+
+<h2 id="support">المساهمة في دعم التطوير مفتوح المصدر</h2>
+
+<p>الإصدار مفتوح المصدر ليس له رسوم ترخيص ولا اشتراك: فهو مجاني للقراءة والبناء والتشغيل والتكييف. لكن ذلك لا يجعل إنتاجه أو صيانته مجانيًا، وإذا كنت ترغب في المساعدة، يوضح هذا القسم أين تذهب المساهمة.</p>
+
+<p>يساعد دعمك في تغطية البنية التحتية التي يعتمد عليها المشروع:</p>
+
+<ul>
+  <li><strong>الاستضافة والبنية التحتية</strong> — الخوادم والتخزين وعرض النطاق الترددي التي تخدم مستودع المصدر وموقع التوثيق وصفحات التنزيل.</li>
+  <li><strong>أجهزة التطوير والاختبار</strong> — الأجهزة والآلات الافتراضية التي تُختبر وتُتحقق عليها بنى لينكس وويندوز وmacOS.</li>
+  <li><strong>الأدوات والخدمات</strong> — خدمات البناء والترجمة والشهادات والنسخ الاحتياطي التي يعتمد عليها المشروع، والوقت المستغرق في إبقائها محدثة.</li>
+</ul>
+
+<p>الدعم طوعي بالكامل. يبقى الكود مفتوح المصدر متاحًا مهما حدث هنا — شبكة الأمان الموصوفة أعلاه ليست مشروطة بالتمويل. لكن المساهمة في تكاليف التشغيل هي ما يبقي الخوادم قيد العمل والاختبارات قيد التشغيل، وتشتري وقتًا للصيانة والتوثيق اللذين يجعلان المصدر ممتعًا في الاستخدام.</p>
+
+<p>إذا وجدت Workbench مفيدًا، فإن أسهل طريقة للمساهمة هي قهوة لمرة واحدة أو متكررة عبر Buy Me a Coffee. الزر أدناه يفتح الصفحة؛ ورمز QR بجانبه يفعل الأمر نفسه من الهاتف.</p>
+
+<div class="support-grid">
+  <div class="support-bmc">
+    <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="sentuny" data-color="#FFDD00" data-emoji="" data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff" ></script>
+  </div>
+  <div class="support-qr">
+    <img src="graphics/qr-code-brand.png" alt="رمز QR يؤدي إلى صفحة Buy Me a Coffee الخاصة بـ Statisticians Workbench">
+    <p>امسح للدعم</p>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  &copy; 2026 رون أوهارا. جميع الحقوق محفوظة.
+</footer>
+
+</body>
+</html>

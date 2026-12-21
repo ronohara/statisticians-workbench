@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Over de Statisticians Workbench — Open Source Edition</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --accent-light: #eff6ff;
+    --border: #e2e8f0;
+    --radius: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  nav {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    height: 56px;
+    overflow-x: auto;
+  }
+  nav .brand { font-weight: 700; font-size: 1.05rem; color: var(--accent); white-space: nowrap; text-decoration: none; }
+  nav a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; white-space: nowrap; padding: 0.4rem 0; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .hero {
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #6366f1 100%);
+    color: #fff; padding: 4rem 1.5rem 3rem; text-align: center;
+  }
+  .hero h1 { font-size: 2.2rem; margin-bottom: 0.75rem; }
+  .hero p { font-size: 1.1rem; font-weight: 500; color: #fff; max-width: 1070px; margin: 0 auto; }
+  .hero .meta { font-weight: 400; font-size: 0.85rem; opacity: 0.9; margin-top: 1.1rem; }
+  .hero .meta + .meta { margin-top: 0.15rem; }
+  .container { max-width: 1300px; margin: 0 auto; padding: 2rem 1.5rem; }
+  h2 { color: var(--accent); margin: 2.6rem 0 0.75rem; font-size: 1.35rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--accent-light); }
+  h3 { color: var(--text); margin: 1.7rem 0 0.5rem; font-size: 1.06rem; }
+  p { color: var(--text-muted); margin-bottom: 0.85rem; font-size: 0.95rem; }
+  p strong, li strong, td strong { color: var(--text); }
+  ul, ol { color: var(--text-muted); margin: 0.4rem 0 1rem 1.5rem; font-size: 0.95rem; }
+  li { margin-bottom: 0.35rem; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    background: var(--accent-light); color: var(--accent);
+    padding: 0.1rem 0.35rem; border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.86em;
+  }
+  pre {
+    background: #0f172a; color: #e2e8f0; padding: 1rem 1.15rem;
+    border-radius: var(--radius); overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.82rem; line-height: 1.5; margin: 0.8rem 0 1.3rem;
+  }
+  pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.6rem; font-size: 0.9rem; background: var(--card-bg); box-shadow: var(--shadow); border-radius: var(--radius); overflow: hidden; }
+  table th { text-align: left; padding: 0.6rem 0.75rem; background: var(--accent-light); color: var(--accent); font-weight: 600; border-bottom: 2px solid var(--accent); }
+  table td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text-muted); }
+  table tr:last-child td { border-bottom: none; }
+  .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-size: 0.85rem; }
+  .callout { background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1rem 0 1.4rem; font-size: 0.92rem; }
+  .callout p { margin-bottom: 0.45rem; color: var(--text); }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout.warn { background: #fef2f2; border-left-color: #dc2626; }
+  .callout.warn p { color: #7f1d1d; }
+  .callout.ok { background: #f0fdf4; border-left-color: #16a34a; }
+  .callout.ok p { color: #14532d; }
+  .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: .02em; padding: 0.14rem 0.55rem; border-radius: 20px; white-space: nowrap; text-transform: uppercase; }
+  .badge.pass { background: #22c55e; color: #052e16; }
+  .badge.fail { background: #ef4444; color: #7f1d1d; }
+  .badge.untested { background: #e2e8f0; color: #334155; }
+  .badge.yes { background: #bbf7d0; color: #14532d; }
+  .badge.no { background: #fecaca; color: #7f1d1d; }
+  .gate { display: inline-block; background: var(--accent-light); color: var(--accent); border: 1px solid var(--border); border-radius: 999px; padding: 0.05rem 0.6rem; font-size: 0.74rem; font-weight: 600; margin-right: 0.3rem; white-space: nowrap; }
+  footer { text-align: center; padding: 2rem 1.5rem; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+  .support-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin: 1.2rem 0 1.6rem; }
+  .support-bmc { flex: 1 1 280px; }
+  .support-qr { flex: 0 0 180px; text-align: center; }
+  .support-qr img { width: 180px; height: 180px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; padding: 0.4rem; box-shadow: var(--shadow); }
+  .support-qr p { font-size: 0.8rem; margin: 0.4rem 0 0 0; }
+  @media (max-width: 780px) {
+    nav { flex-wrap: wrap; min-height: 56px; height: auto; gap: 0.8rem; padding: 0.5rem 1rem; }
+    .hero { padding: 2rem 1.2rem 1.5rem; }
+    .hero h1 { font-size: 1.7rem; }
+    table { display: block; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top" class="brand">&#128208; Statisticians Workbench</a>
+  <a href="#two-models">Twee modellen</a>
+  <a href="#commercial">Commercieel</a>
+  <a href="#open-source">Open source</a>
+  <a href="#safety-net">Vangnet</a>
+  <a href="#development">Ontwikkeling</a>
+  <a href="#commercial-side">Commerciële kant</a>
+  <a href="#platform">Platform</a>
+  <a href="#support">Ondersteuning</a>
+</nav>
+
+<section class="hero" id="top">
+  <h1>Over de Statisticians Workbench</h1>
+  <p>De open source-editie van een commercieel product voor gegevensanalyse &mdash; waarom beide bestaan, voor wie elk bedoeld is en hoe de twee elkaar ondersteunen.</p>
+  <div class="meta">Datum aangemaakt - 2026-11-18</div>
+  <div class="meta">Laatst bijgewerkt - 2026-12-22 03:58</div>
+</section>
+
+<div class="container">
+
+<p>Deze repository is de <strong>open source-editie</strong> van de Statisticians Workbench, een applicatie voor het werken met datasets, het bouwen van analyserecepten, het beheren van databases en &mdash; in toenemende mate &mdash; het gebruiken van AI-ondersteuning bij dat werk.</p>
+
+<p>De Workbench is ook een <strong>commercieel product</strong>. De code wordt hier in deze repository als open source gepubliceerd. Het commerciële product en deze repository zijn twee helften van één project en zijn ontworpen om naast elkaar te bestaan in plaats van te concurreren.</p>
+
+<h2 id="two-models">Twee modellen, één product</h2>
+
+<p>Op het eerste gezicht is er een schijnbare tegenstelling: software die commercieel wordt verkocht <em>en</em> als open source wordt gepubliceerd. Als de broncode vrij beschikbaar is, waarom zou iemand dan betalen voor de commerciële versie?</p>
+
+<p>De tegenstelling is niet echt. De twee benaderingen bedienen <strong>verschillende doelgroepen</strong>, en elk maakt de ander sterker.</p>
+
+<h2 id="commercial">Voor wie de commerciële versie is</h2>
+
+<p>De commerciële versie bestaat voor mensen die <strong>níét</strong> hun eigen systeembeheerder, releasemanager of supportteam willen zijn. Het is het verpakte, ondersteunde product: geïnstalleerd vanaf een installatieprogramma, bijgewerkt via een beheerd traject en ondersteund door iemand die u kunt bellen als er iets misgaat.</p>
+
+<p>Voor een persoon of organisatie zonder sterke technische IT- en statistische vaardigheden neemt de commerciële versie een hele reeks zorgen weg &mdash; installatie, configuratie, databasebeheer, upgradetests en het gezond houden van de implementatie. Ze krijgen een product dat ze kunnen gebruiken, en ondersteuning wanneer het zich misdraagt.</p>
+
+<h2 id="open-source">Voor wie de open source-versie is</h2>
+
+<p>De open source-versie bestaat voor technisch vaardige mensen: degenen die het prettig vinden om de code te lezen, te bouwen, te draaien en te wijzigen. Voor hen is open source geen goedkopere kopie van het product &mdash; het is de kern van het product. Ze kunnen:</p>
+
+<ul>
+  <li>precies lezen wat de software doet,</li>
+  <li>het op hun eigen infrastructuur draaien,</li>
+  <li>het aanpassen aan hun eigen behoeften, en</li>
+  <li>verbeteringen terug bijdragen aan het project.</li>
+</ul>
+
+<p>Ze kunnen de code gebruiken, en ze kunnen die beïnvloeden.</p>
+
+<h2 id="safety-net">Het vangnet werkt in beide richtingen</h2>
+
+<p>De open source-code beschermt ook de commerciële kant op een manier die belangrijker is dan welk licentiëringsargument dan ook.</p>
+
+<p>Als de commerciële kant van het project ooit in zakelijke problemen zou komen &mdash; als het zou vertragen, van richting zou veranderen of zou verdwijnen &mdash; dan zou de open source-code er nog steeds zijn. De software zou nog steeds kunnen worden gebouwd, gedraaid en onderhouden door iedereen die hem nodig heeft. Dat is het vangnet dat de open source-code aan elke commerciële gebruiker geeft: <strong>het risico van zakelijke problemen aan de commerciële kant wordt ondervangen doordat de code niet achter dat bedrijf gevangen zit.</strong></p>
+
+<p>Kort gezegd: het commerciële product geeft niet-technische gebruikers een betrouwbaar, ondersteund pakket en de open source-code geeft iedereen &mdash; commerciële gebruikers inbegrepen &mdash; de garantie dat de software zelf niet kan worden afgenomen.</p>
+
+<h2 id="development">Hoe de code wordt ontwikkeld</h2>
+
+<p>De code wordt ontwikkeld in <strong>Python</strong> en <strong>React</strong> &mdash; een Python-backend en een React-frontend.</p>
+
+<p>Deze repository is een <strong>replica</strong> van onze interne ontwikkelrepository. De twee worden door onze eigen interne processen gelijk gehouden: de replica wordt onderhouden en geverifieerd om overeen te komen met de ontwikkelboom, dus wat u hier ziet is de echte, werkende broncode &mdash; geen verouderde of vereenvoudigde kopie.</p>
+
+<p>Deze repository is ook waar we onze <strong>issuetracking</strong> doen. De tools voor issuebeheer hier zijn degene waarop we vertrouwen voor probleemregistratie en verbeterverzoeken. Als u een bug hebt gevonden of een idee voor een verbetering hebt, hoort het hier thuis.</p>
+
+<h2 id="commercial-side">Wat de commerciële kant toevoegt</h2>
+
+<p>De commerciële kant van het project is alles wat van het ontwikkelwerk een product maakt dat mensen veilig kunnen installeren en upgraden. Concreet doet de commerciële kant:</p>
+
+<ul>
+  <li>het ontwikkel- en supportwerk omzetten in de codewijzigingen die u in deze repository ziet,</li>
+  <li>die code verpakken tot een eenvoudig te implementeren product,</li>
+  <li>versiebeheer toepassen, en</li>
+  <li>alle tests uitvoeren die nodig zijn voor implementatie en upgrades in de doelomgevingen &mdash; <strong>Linux, Windows en macOS</strong>.</li>
+</ul>
+
+<p>Dat verpakken, versiebeheer en platformonafhankelijk testen is het verschil tussen &ldquo;de broncode bouwt&rdquo; en &ldquo;een klant kan hem met vertrouwen installeren en upgraden&rdquo;. De open source-repository geeft u het eerste; de commerciële kant doet het tweede.</p>
+
+<h2 id="platform">Platformondersteuning</h2>
+
+<p>Eén bewust verschil om duidelijk over te zijn: <strong>deze open source-repository is alleen voor Linux.</strong></p>
+
+<p>Het commerciële product richt zich op Linux, Windows en macOS. De open source-kant &mdash; deze repository &mdash; is beperkt tot Linux. Als u het product op Windows of macOS nodig hebt, is dat waar de commerciële kant voor is.</p>
+
+<p>Voor meer details kunt u de website van de organisatie bekijken: <a href="https://www.sentuny.com/">www.sentuny.com</a></p>
+
+<h2 id="support">Ondersteuning van de open source-ontwikkeling</h2>
+
+<p>De open source-editie heeft geen licentiekosten en geen abonnement: het is gratis om te lezen, te bouwen, te draaien en aan te passen. Dat maakt het niet gratis om te produceren of te onderhouden, en als u wilt helpen, legt dit onderdeel uit waar een bijdrage naartoe gaat.</p>
+
+<p>Uw steun helpt de infrastructuur te bekostigen waarvan het project afhankelijk is:</p>
+
+<ul>
+  <li><strong>Hosting en infrastructuur</strong> &mdash; de servers, opslag en bandbreedte die de bronrepository, de documentatiesite en de downloadpagina's bedienen.</li>
+  <li><strong>Ontwikkel- en testmachines</strong> &mdash; de hardware en virtuele machines waarop de Linux-, Windows- en macOS-builds worden getest en geverifieerd.</li>
+  <li><strong>Tooling en diensten</strong> &mdash; de build-, vertaal-, certificaat- en back-updiensten waarop het project vertrouwt, en de tijd die wordt besteed om ze actueel te houden.</li>
+</ul>
+
+<p>Ondersteuning is geheel vrijwillig. De open source-code blijft beschikbaar wat hier ook gebeurt &mdash; het hierboven beschreven vangnet is niet afhankelijk van financiering. Maar een bijdrage aan de lopende kosten is wat de servers draaiende en de tests draaiende houdt, en het koopt tijd voor het onderhoud en de documentatie die de broncode prettig in gebruik maken.</p>
+
+<p>Als u de Workbench nuttig vindt, is de eenvoudigste manier om bij te dragen een eenmalige of terugkerende koffie via Buy Me a Coffee. De knop hieronder opent de pagina; de QR-code ernaast doet hetzelfde vanaf een telefoon.</p>
+
+<div class="support-grid">
+  <div class="support-bmc">
+    <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="sentuny" data-color="#FFDD00" data-emoji="" data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff" ></script>
+  </div>
+  <div class="support-qr">
+    <img src="graphics/qr-code-brand.png" alt="QR code linking to the Buy Me a Coffee page for the Statisticians Workbench">
+    <p>Scan om te ondersteunen</p>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  &copy; 2026 Ron O'Hara. Alle rechten voorbehouden.
+</footer>
+
+</body>
+</html>

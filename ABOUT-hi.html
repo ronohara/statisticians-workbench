@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>सांख्यिकीविद् वर्कबेंच के बारे में — ओपन सोर्स संस्करण</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --accent-light: #eff6ff;
+    --border: #e2e8f0;
+    --radius: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  nav {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    height: 56px;
+    overflow-x: auto;
+  }
+  nav .brand { font-weight: 700; font-size: 1.05rem; color: var(--accent); white-space: nowrap; text-decoration: none; }
+  nav a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; white-space: nowrap; padding: 0.4rem 0; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .hero {
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #6366f1 100%);
+    color: #fff; padding: 4rem 1.5rem 3rem; text-align: center;
+  }
+  .hero h1 { font-size: 2.2rem; margin-bottom: 0.75rem; }
+  .hero p { font-size: 1.1rem; font-weight: 500; color: #fff; max-width: 1070px; margin: 0 auto; }
+  .hero .meta { font-weight: 400; font-size: 0.85rem; opacity: 0.9; margin-top: 1.1rem; }
+  .hero .meta + .meta { margin-top: 0.15rem; }
+  .container { max-width: 1300px; margin: 0 auto; padding: 2rem 1.5rem; }
+  h2 { color: var(--accent); margin: 2.6rem 0 0.75rem; font-size: 1.35rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--accent-light); }
+  h3 { color: var(--text); margin: 1.7rem 0 0.5rem; font-size: 1.06rem; }
+  p { color: var(--text-muted); margin-bottom: 0.85rem; font-size: 0.95rem; }
+  p strong, li strong, td strong { color: var(--text); }
+  ul, ol { color: var(--text-muted); margin: 0.4rem 0 1rem 1.5rem; font-size: 0.95rem; }
+  li { margin-bottom: 0.35rem; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    background: var(--accent-light); color: var(--accent);
+    padding: 0.1rem 0.35rem; border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.86em;
+  }
+  pre {
+    background: #0f172a; color: #e2e8f0; padding: 1rem 1.15rem;
+    border-radius: var(--radius); overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.82rem; line-height: 1.5; margin: 0.8rem 0 1.3rem;
+  }
+  pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.6rem; font-size: 0.9rem; background: var(--card-bg); box-shadow: var(--shadow); border-radius: var(--radius); overflow: hidden; }
+  table th { text-align: left; padding: 0.6rem 0.75rem; background: var(--accent-light); color: var(--accent); font-weight: 600; border-bottom: 2px solid var(--accent); }
+  table td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text-muted); }
+  table tr:last-child td { border-bottom: none; }
+  .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-size: 0.85rem; }
+  .callout { background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1rem 0 1.4rem; font-size: 0.92rem; }
+  .callout p { margin-bottom: 0.45rem; color: var(--text); }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout.warn { background: #fef2f2; border-left-color: #dc2626; }
+  .callout.warn p { color: #7f1d1d; }
+  .callout.ok { background: #f0fdf4; border-left-color: #16a34a; }
+  .callout.ok p { color: #14532d; }
+  .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: .02em; padding: 0.14rem 0.55rem; border-radius: 20px; white-space: nowrap; text-transform: uppercase; }
+  .badge.pass { background: #22c55e; color: #052e16; }
+  .badge.fail { background: #ef4444; color: #7f1d1d; }
+  .badge.untested { background: #e2e8f0; color: #334155; }
+  .badge.yes { background: #bbf7d0; color: #14532d; }
+  .badge.no { background: #fecaca; color: #7f1d1d; }
+  .gate { display: inline-block; background: var(--accent-light); color: var(--accent); border: 1px solid var(--border); border-radius: 999px; padding: 0.05rem 0.6rem; font-size: 0.74rem; font-weight: 600; margin-right: 0.3rem; white-space: nowrap; }
+  footer { text-align: center; padding: 2rem 1.5rem; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+  .support-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin: 1.2rem 0 1.6rem; }
+  .support-bmc { flex: 1 1 280px; }
+  .support-qr { flex: 0 0 180px; text-align: center; }
+  .support-qr img { width: 180px; height: 180px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; padding: 0.4rem; box-shadow: var(--shadow); }
+  .support-qr p { font-size: 0.8rem; margin: 0.4rem 0 0 0; }
+  @media (max-width: 780px) {
+    nav { flex-wrap: wrap; min-height: 56px; height: auto; gap: 0.8rem; padding: 0.5rem 1rem; }
+    .hero { padding: 2rem 1.2rem 1.5rem; }
+    .hero h1 { font-size: 1.7rem; }
+    table { display: block; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top" class="brand">&#128208; सांख्यिकीविद् वर्कबेंच</a>
+  <a href="#two-models">दो मॉडल</a>
+  <a href="#commercial">वाणिज्यिक</a>
+  <a href="#open-source">ओपन सोर्स</a>
+  <a href="#safety-net">सुरक्षा जाल</a>
+  <a href="#development">विकास</a>
+  <a href="#commercial-side">वाणिज्यिक पक्ष</a>
+  <a href="#platform">प्लेटफ़ॉर्म</a>
+  <a href="#support">सहायता</a>
+</nav>
+
+<section class="hero" id="top">
+  <h1>सांख्यिकीविद् वर्कबेंच के बारे में</h1>
+  <p>एक वाणिज्यिक डेटा-विश्लेषण उत्पाद का ओपन सोर्स संस्करण — दोनों क्यों मौजूद हैं, प्रत्येक किसके लिए है, और दोनों एक-दूसरे का समर्थन कैसे करते हैं।</p>
+  <div class="meta">निर्माण तिथि - 2026-11-18</div>
+  <div class="meta">अंतिम अद्यतन - 2026-12-22 03:58</div>
+</section>
+
+<div class="container">
+
+<p>यह रिपॉज़िटरी सांख्यिकीविद् वर्कबेंच का <strong>ओपन सोर्स संस्करण</strong> है, जो डेटासेट के साथ काम करने, विश्लेषण रेसिपी बनाने, डेटाबेस प्रबंधित करने और — तेजी से — उस काम में AI सहायता का उपयोग करने के लिए एक एप्लिकेशन है।</p>
+
+<p>वर्कबेंच एक <strong>वाणिज्यिक उत्पाद</strong> भी है। इसका कोड यहाँ, इस रिपॉज़िटरी में ओपन सोर्स के रूप में प्रकाशित किया गया है। वाणिज्यिक उत्पाद और यह रिपॉज़िटरी एक ही परियोजना के दो हिस्से हैं, और इन्हें प्रतिस्पर्धा करने के बजाय साथ-साथ चलने के लिए डिज़ाइन किया गया है।</p>
+
+<h2 id="two-models">दो मॉडल, एक उत्पाद</h2>
+
+<p>पहली नज़र में एक स्पष्ट विरोधाभास है: एक सॉफ़्टवेयर जो वाणिज्यिक रूप से बेचा जाता है <em>और</em> ओपन सोर्स के रूप में प्रकाशित होता है। यदि स्रोत मुफ़्त उपलब्ध है, तो कोई वाणिज्यिक संस्करण के लिए भुगतान क्यों करेगा?</p>
+
+<p>यह विरोधाभास वास्तविक नहीं है। दोनों दृष्टिकोण <strong>अलग-अलग दर्शकों</strong> की सेवा करते हैं, और प्रत्येक दूसरे को मजबूत बनाता है।</p>
+
+<h2 id="commercial">वाणिज्यिक संस्करण किसके लिए है</h2>
+
+<p>वाणिज्यिक संस्करण उन लोगों के लिए मौजूद है जो अपने स्वयं के सिस्टम एडमिनिस्ट्रेटर, रिलीज़ मैनेजर या सहायता टीम <strong>नहीं</strong> बनना चाहते। यह पैक किया हुआ, समर्थित उत्पाद है: इंस्टॉलर से इंस्टॉल किया जाता है, प्रबंधित मार्ग से अपग्रेड किया जाता है, और गड़बड़ी होने पर कॉल करने के लिए कोई समर्थन उपलब्ध होता है।</p>
+
+<p>मजबूत तकनीकी IT और सांख्यिकी कौशल के बिना किसी व्यक्ति या संगठन के लिए, वाणिज्यिक संस्करण चिंताओं का एक पूरा वर्ग हटा देता है — इंस्टॉलेशन, कॉन्फ़िगरेशन, डेटाबेस प्रबंधन, अपग्रेड परीक्षण और परिनियोजन को स्वस्थ रखना। उन्हें एक ऐसा उत्पाद मिलता है जिसका वे उपयोग कर सकते हैं, और गड़बड़ होने पर सहायता मिलती है।</p>
+
+<h2 id="open-source">ओपन सोर्स संस्करण किसके लिए है</h2>
+
+<p>ओपन सोर्स संस्करण तकनीकी रूप से कुशल लोगों के लिए मौजूद है: वे लोग जो कोड पढ़ने, बनाने, चलाने और बदलने में सहज हैं। उनके लिए ओपन सोर्स उत्पाद की कोई सस्ती प्रति नहीं है — यह उत्पाद का मुख्य उद्देश्य है। वे यह कर सकते हैं:</p>
+
+<ul>
+  <li>ठीक-ठीक पढ़ सकते हैं कि सॉफ़्टवेयर क्या करता है,</li>
+  <li>इसे अपने स्वयं के बुनियादी ढांचे पर चला सकते हैं,</li>
+  <li>इसे अपनी आवश्यकताओं के अनुसार ढाल सकते हैं, और</li>
+  <li>परियोजना में सुधार वापस योगदान कर सकते हैं।</li>
+</ul>
+
+<p>वे कोड का उपयोग कर सकते हैं, और इसे प्रभावित भी कर सकते हैं।</p>
+
+<h2 id="safety-net">सुरक्षा जाल दोनों दिशाओं में काम करता है</h2>
+
+<p>ओपन सोर्स कोड वाणिज्यिक पक्ष की भी इस तरह रक्षा करता है जो किसी भी लाइसेंसिंग तर्क से अधिक मायने रखता है।</p>
+
+<p>यदि परियोजना का वाणिज्यिक पक्ष कभी व्यावसायिक संकट में पड़े — यदि यह धीमा हो जाए, दिशा बदल ले, या गायब हो जाए — तो ओपन सोर्स कोड अब भी यहाँ रहेगा। सॉफ़्टवेयर को अब भी कोई भी जरूरतमंद बना, चला और बनाए रख सकता है। यह वह सुरक्षा जाल है जो ओपन सोर्स कोड हर वाणिज्यिक उपयोगकर्ता को देता है: <strong>वाणिज्यिक पक्ष की व्यावसायिक समस्याओं का जोखिम इस तथ्य से कम हो जाता है कि कोड उस व्यवसाय के पीछे बंद नहीं है।</strong></p>
+
+<p>संक्षेप में: वाणिज्यिक उत्पाद गैर-तकनीकी उपयोगकर्ताओं को एक भरोसेमंद, समर्थित पैकेज देता है, और ओपन सोर्स कोड सभी को — वाणिज्यिक उपयोगकर्ताओं सहित — यह गारंटी देता है कि सॉफ़्टवेयर को छीना नहीं जा सकता।</p>
+
+<h2 id="development">कोड कैसे विकसित किया जाता है</h2>
+
+<p>कोड <strong>Python</strong> और <strong>React</strong> में विकसित किया गया है — Python बैकएंड और React फ्रंटएंड।</p>
+
+<p>यह रिपॉज़िटरी हमारे आंतरिक विकास रिपॉज़िटरी की <strong>प्रतिकृति</strong> है। दोनों को हमारी अपनी आंतरिक प्रक्रियाओं द्वारा एक समान रखा जाता है: प्रतिकृति को विकास ट्री से मेल खाने के लिए बनाए रखा और सत्यापित किया जाता है, इसलिए आप यहाँ जो देखते हैं वह वास्तविक, कार्यशील स्रोत है — कोई पुरानी या सरलीकृत प्रति नहीं।</p>
+
+<p>यह रिपॉज़िटरी वह जगह भी है जहाँ हम अपनी <strong>समस्या ट्रैकिंग</strong> करते हैं। यहाँ के समस्या प्रबंधन उपकरण वही हैं जिन पर हम समस्या ट्रैकिंग और सुधार अनुरोधों के लिए भरोसा करते हैं। यदि आपको कोई बग मिला है, या किसी सुधार का विचार है, तो यही सही जगह है।</p>
+
+<h2 id="commercial-side">वाणिज्यिक पक्ष क्या जोड़ता है</h2>
+
+<p>परियोजना का वाणिज्यिक पक्ष वह सब कुछ है जो विकास कार्य को ऐसे उत्पाद में बदलता है जिसे लोग सुरक्षित रूप से इंस्टॉल और अपग्रेड कर सकें। ठोस रूप से, वाणिज्यिक पक्ष:</p>
+
+<ul>
+  <li>विकास और सहायता कार्य को उन कोड परिवर्तनों में बदलता है जो आप इस रिपॉज़िटरी में देखते हैं,</li>
+  <li>उस कोड को आसानी से परिनियोजित होने वाले उत्पाद में पैक करता है,</li>
+  <li>संस्करण प्रबंधन लागू करता है, और</li>
+  <li>लक्ष्य वातावरणों — <strong>Linux, Windows, और macOS</strong> — में परिनियोजन और अपग्रेड के लिए आवश्यक पूर्ण परीक्षण चलाता है।</li>
+</ul>
+
+<p>वह पैकेजिंग, संस्करण प्रबंधन और क्रॉस-प्लेटफ़ॉर्म परीक्षण ही “स्रोत कोड बनता है” और “ग्राहक इसे भरोसे के साथ इंस्टॉल और अपग्रेड कर सकता है” के बीच का अंतर है। ओपन सोर्स रिपॉज़िटरी आपको पहला देती है; वाणिज्यिक पक्ष दूसरा करता है।</p>
+
+<h2 id="platform">प्लेटफ़ॉर्म समर्थन</h2>
+
+<p>एक जानबूझकर रखा गया अंतर जो स्पष्ट होना चाहिए: <strong>यह ओपन सोर्स रिपॉज़िटरी केवल Linux के लिए है।</strong></p>
+
+<p>वाणिज्यिक उत्पाद Linux, Windows और macOS को लक्षित करता है। ओपन सोर्स पक्ष — यह रिपॉज़िटरी — Linux तक सीमित है। यदि आपको Windows या macOS पर उत्पाद चाहिए, तो वाणिज्यिक पक्ष उसी के लिए है।</p>
+
+<p>अधिक जानकारी के लिए, संगठन की वेबसाइट देखें: <a href="https://www.sentuny.com/">www.sentuny.com</a></p>
+
+<h2 id="support">ओपन सोर्स विकास को सहायता देने में मदद करें</h2>
+
+<p>ओपन सोर्स संस्करण का कोई लाइसेंस शुल्क नहीं है और कोई सदस्यता नहीं है: इसे पढ़ना, बनाना, चलाना और अनुकूलित करना मुफ़्त है। इसका मतलब यह नहीं कि इसे बनाना या बनाए रखना मुफ़्त है, और यदि आप मदद करना चाहते हैं, तो यह अनुभाग बताता है कि योगदान कहाँ जाता है।</p>
+
+<p>आपका सहयोग उस बुनियादी ढांचे की लागत को पूरा करने में मदद करता है जिस पर परियोजना निर्भर है:</p>
+
+<ul>
+  <li><strong>होस्टिंग और बुनियादी ढांचा</strong> — सर्वर, स्टोरेज और बैंडविड्थ जो स्रोत रिपॉज़िटरी, दस्तावेज़ीकरण साइट और डाउनलोड पृष्ठों को सेवा देते हैं।</li>
+  <li><strong>विकास और परीक्षण मशीनें</strong> — हार्डवेयर और वर्चुअल मशीनें जिन पर Linux, Windows और macOS बिल्ड का परीक्षण और सत्यापन किया जाता है।</li>
+  <li><strong>टूलिंग और सेवाएँ</strong> — बिल्ड, अनुवाद, प्रमाणपत्र और बैकअप सेवाएँ जिन पर परियोजना निर्भर करती है, और उन्हें अद्यतन रखने में लगा समय।</li>
+</ul>
+
+<p>सहयोग पूरी तरह से स्वैच्छिक है। ओपन सोर्स कोड यहाँ चाहे कुछ भी हो, उपलब्ध रहता है — ऊपर वर्णित सुरक्षा जाल धन पर निर्भर नहीं है। लेकिन संचालन लागत में योगदान ही सर्वर को चालू और परीक्षणों को चलाता रखता है, और यह रखरखाव और दस्तावेज़ीकरण के लिए समय खरीदता है जो स्रोत को उपयोग में सुखद बनाते हैं।</p>
+
+<p>यदि आपको वर्कबेंच उपयोगी लगती है, तो योगदान का सबसे आसान तरीका Buy Me a Coffee के माध्यम से एक बार या आवर्ती कॉफ़ी है। नीचे दिया बटन पृष्ठ खोलता है; उसके बगल का QR कोड फ़ोन से वही करता है।</p>
+
+<div class="support-grid">
+  <div class="support-bmc">
+    <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="sentuny" data-color="#FFDD00" data-emoji="" data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff" ></script>
+  </div>
+  <div class="support-qr">
+    <img src="graphics/qr-code-brand.png" alt="सांख्यिकीविद् वर्कबेंच के लिए Buy Me a Coffee पृष्ठ से जुड़ने वाला QR कोड">
+    <p>सहायता के लिए स्कैन करें</p>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  &copy; 2026 Ron O'Hara. सर्वाधिकार सुरक्षित।
+</footer>
+
+</body>
+</html>
