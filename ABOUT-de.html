@@ -96,6 +96,10 @@
   .support-qr { flex: 0 0 180px; text-align: center; }
   .support-qr img { width: 180px; height: 180px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; padding: 0.4rem; box-shadow: var(--shadow); }
   .support-qr p { font-size: 0.8rem; margin: 0.4rem 0 0 0; }
+  .support-address { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0.8rem 0 1.2rem; }
+  .support-address code { font-size: 0.95rem; word-break: break-all; padding: 0.5rem 0.7rem; background: var(--accent-light); border: 1px solid var(--border); border-radius: var(--radius); }
+  .copy-btn { background: var(--accent); color: #fff; border: 0; border-radius: var(--radius); padding: 0.45rem 0.9rem; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+  .copy-btn:hover { background: var(--accent-hover); }
   @media (max-width: 780px) {
     nav { flex-wrap: wrap; min-height: 56px; height: auto; gap: 0.8rem; padding: 0.5rem 1rem; }
     .hero { padding: 2rem 1.2rem 1.5rem; }
@@ -218,6 +222,50 @@
     <p>Scannen, um zu unterstützen</p>
   </div>
 </div>
+
+<h2>Weitere Möglichkeiten zu unterstützen</h2>
+
+<p>Weitere Methoden werden hier im Laufe der Zeit ergänzt. Weitere Möglichkeiten, das Projekt zu unterstützen:</p>
+
+<h3>Bitcoin (BTC)</h3>
+
+<p>Senden Sie BTC an diese Adresse:</p>
+
+<div class="support-address">
+  <code id="btc-address">36izx28ti7KchitJTv2knZ2Q9hiEVcTLiN</code>
+  <button type="button" class="copy-btn" onclick="copyAddress('btc-address', this)" title="Copy the BTC address">Kopieren</button>
+</div>
+
+<h3>Monero (XMR)</h3>
+
+<p>Senden Sie XMR an diese Adresse:</p>
+
+<div class="support-address">
+  <code id="xmr-address">84i8vDMXqgnVRvM6uZZkE6SMdKbh6LpsLGwQeJ7poSW39bQWTjF7YdA3jfFnBQJ7LPSvfWQZTkBUGT7WDnhZzK9d74kKELn</code>
+  <button type="button" class="copy-btn" onclick="copyAddress('xmr-address', this)" title="Copy the XMR address">Kopieren</button>
+</div>
+
+<script>
+  function copyAddress(id, btn) {
+    var text = document.getElementById(id).textContent.trim();
+    function done() {
+      var old = btn.textContent;
+      btn.textContent = 'Copied';
+      setTimeout(function(){ btn.textContent = old; }, 1500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function() { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  }
+</script>
+
 
 </div>
 
